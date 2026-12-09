@@ -1,4 +1,5 @@
 # On the number and sizes of coalescence classes in finite Markov chains
+Paul Luongo
 
 This repository contains a working note on some questions raised in
 
