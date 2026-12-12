@@ -354,7 +354,10 @@ For an explicit infinite family, let $G$ be the disjoint union of two stars $K_{
 each with probability $1/2$. The two centers each have stationary mass $1/4$; each of the $2d$ leaves has mass $1/(4d)$. In either profile, each block again has mass $1/2$.
 
 \section{State splitting and the four-state example of Grimmett \& Holmes}\label{sec:splitting}
-The preceding construction is not the only way to obtain varying cardinalities. A general state-splitting operation turns randomness of membership in a partition into randomness of ordinary cardinalities. 
+
+The preceding construction is not the only way to obtain varying cardinalities. A general state-splitting operation turns randomness of membership in a partition into randomness of ordinary cardinalities.
+
+The four-state example of Grimmett and Holmes \cite[Example~3.10]{GH} illustrates this idea: Both possible eventual partitions have profile $(2,2)$, but only one places states $1$ and $3$ in the same block. Duplicating these two states within their respective blocks therefore gives precisely the profiles $(2,4)$ and $(3,3)$ of Theorem~\ref{thm:main}. We first describe the construction for arbitrary state multiplicities.
 
 Let $(F_t)_{t\geq1}$ be a random map coupling of a transition matrix $P$ on a finite state space $S$, and let $\pi$ be a stationary distribution of $P$. Replace each $x\in S$ by a nonempty finite set $T_x$, with the sets $T_x$ pairwise disjoint, and let
 \[
@@ -492,7 +495,9 @@ To recover the coupling of Theorem~\ref{thm:main}, it suffices to randomize the 
 Now apply the same split as in Figure~\ref{fig:state-splitting} and number the lifted states $1,\ldots,6$ in the order $(1_a,2,1_b,3_a,4,3_b)$. Under this labeling, the block containing state $1$ is $A_0$ when the base partition is $\cD_0$ and $A_1$ when it is $\cD_1$, as in \eqref{eq:colors}. Each base image pair contains one split state. Choosing its representative gives the two edges of the first path in Figure~\ref{fig:colors} when the base pair is $\{1,2\}$, and the two edges of the second path when it is $\{3,4\}$. Thus, for either choice of $A_b$, the ordered images of $A_b$ and its complement are uniform on the eight oriented edges of $G$. Each of the sixteen maps $f_{b,u,v}$ in \eqref{eq:map} therefore occurs with probability $1/16$, exactly as in Theorem~\ref{thm:main}.
 
 \section{Equal stationary masses and minimum number of states}\label{sec:mass}
-The equality of masses in Proposition~\ref{prop:graph} reflects a classical fact about finite random mappings. Equal-weight partitions occur in Friedman's road coloring analysis \cite[Theorem 2.1]{Friedman}. The equal-mass formula for the fibers of a map of minimum rank appears in Steinberg \cite[Theorem~10.4]{Steinberg}, Yano \cite[Theorem~5]{Yano}, and Budzban and Feinsilver \cite[Theorem~4.8]{BF}. For irreducible positive recurrent chains on countable state spaces, Chemnitz, Engel, and Olicón-Méndez \cite[Proposition~3.14]{CEM} prove that the eventual coalescence classes, which they call synchronizing classes, have equal stationary mass. We produce here a self-contained finite-state proof which passes from the fibers of minimum rank maps to the eventual classes and applies also when $P$ is periodic.
+ As we have seen in \eqref{eq:liftmass}, state splitting may alter the cardinality of a class while leaving its stationary mass invariant. The equality of masses in Proposition~\ref{prop:graph} reflects a classical fact about finite random mappings, which we shall presently use to prove the minimality assertion of Theorem~\ref{thm:main}.
+
+Equal-weight partitions occur in Friedman's road coloring analysis \cite[Theorem 2.1]{Friedman}. The equal-mass formula for the fibers of a map of minimum rank appears in Steinberg \cite[Theorem~10.4]{Steinberg}, Yano \cite[Theorem~5]{Yano}, and Budzban and Feinsilver \cite[Theorem~4.8]{BF}. For irreducible positive recurrent chains on countable state spaces, Chemnitz, Engel, and Olicón-Méndez \cite[Proposition~3.14]{CEM} prove that the eventual coalescence classes, which they call synchronizing classes, have equal stationary mass. We produce here a self-contained finite-state proof which passes from the fibers of minimum rank maps to the eventual classes and applies also when $P$ is periodic.
 
 Let $\cA=\supp\mu$ and let $\cT$ be the finite semigroup of nonempty compositions of maps from $\cA$. For $x,y\in S$ and $t\geq1$, we have $(P^t)_{xy}>0$ if and only if some word of length $t$ in $\cA$ sends $x$ to $y$. Indeed, $(P^t)_{xy}=\PP\{H_t(x)=y\}$, and by independence every word of length $t$ in $\cA$ occurs with positive probability. For $g\in\cT$, define its rank to be $|g(S)|$, and define
 \begin{equation}\label{eq:minrank}
@@ -573,7 +578,7 @@ By Theorem~\ref{thm:mass}, almost surely there are exactly $r$ eventual blocks a
 	
 	Subtract one from each of the $r$ block sizes and discard the zeros. The remaining $q$ positive integers sum to $n-r$. For a fixed number of parts, an integer at most three has at most one partition into positive parts. Hence the profile is almost surely constant whenever $n-r\leq 3$. When $n-r=4$, the only two distinct partitions of four with the same number of parts are $1+3$ and $2+2$. Thus, if the profile varies at equality, there are $r-2$ singleton blocks, and the other two blocks have sizes $(2,4)$ or $(3,3)$.
 	
-	For attainment, first suppose $n=r+4$. To the six states of Theorem~\ref{thm:main} adjoin a set $D$ of $r-2$ new states. For each $b\in\{0,1\}$, take $A_b$ from \eqref{eq:colors} and its complement in $\{1,\ldots,6\}$ as two blocks, with each state in $D$ forming a singleton block. Select either partition with probability $1/2$ and, independently, a uniform edge $\{u,v\}$ from \eqref{eq:edges}. Set $R=D\cup\{u,v\}$. Assign the $r$ blocks to the $r$ points of $R$ by a uniform random bijection, and send each state to the point assigned to its block. Use independent copies of this map at successive times.
+	For attainment, first suppose $n=r+4$. To the six states of Theorem~\ref{thm:main} adjoin a set $D$ of $r-2$ new states. For each $b\in\{0,1\}$, take $A_b$ from \eqref{eq:colors} and its complement in $\{1,\ldots,6\}$ as two blocks, with each state in $D$ forming a singleton block. Select either partition with probability $1/2$ and, independently, a uniform edge $\{u,v\}$ from \eqref{eq:edges}. Set $R=D\cup\{u,v\}$. Assign the $r$ blocks to the $r$ points of $R$ by a uniform random bijection, and send each state to the point assigned to its block. 
 	
 	For every input $x$, its image is uniform on $R$ conditional on the partition and the edge. Hence $P_{xy}=\PP(y\in R)/r$, which is positive for every $y$ and independent of $x$. Every possible $R$ meets every block of either partition exactly once, since each edge has one endpoint of each color. Each subsequent map therefore sends the occupied points bijectively onto its own image. The first map determines the eventual partition, and the two nonsingleton block sizes are $(2,4)$ or $(3,3)$, each with probability $1/2$.
 	
@@ -621,7 +626,7 @@ Let $H$ be the \emph{kernel graph} of the semigroup $\cT$ generated by the suppo
 	
 	Conversely, suppose that $P$ is strictly positive and that $S$ admits a partition satisfying (ii). Form the graph $H$ whose components are the complete bipartite graphs with sides $U_i,V_i$. For each $i$, the row sums $P(x,U_j)$ and $P(x,V_j)$ are constant over $x\in U_i$ by \eqref{eq:paired-sums}. Define a random map $F$ as follows: For source component $i$, draw the target side for $U_i$ from the $2m$ possible sides $D$ with probabilities $P(x,D)$, using any $x\in U_i$, and assign $V_i$ the opposite side of the same target component. Make these choices independently for different source components. Conditional on the assignments, draw the image of each state $z$ independently in its assigned side $D$, giving $y\in D$ probability $P_{zy}/P(z,D)$.
 	
-	For $z\in U_i$, the probability of assignment to $D$ is $P(z,D)$ by construction. For $z\in V_i$, the same conclusion follows from \eqref{eq:paired-sums}. Multiplying by the conditional probability of the image therefore gives $\PP(F(z)=y)=P_{zy}$ for every $z,y$. Use independent copies of $F$ at successive times. Every such map preserves edges.
+	For $z\in U_i$, the probability of assignment to $D$ is $P(z,D)$ by construction. For $z\in V_i$, the same conclusion follows from \eqref{eq:paired-sums}. Multiplying by the conditional probability of the image therefore gives $\PP(F(z)=y)=P_{zy}$ for every $z,y$. By construction, every supported map preserves edges of $H$.
 	
 	Fix an edge $\{u,v\}$ of $H$. For any proper two-coloring, the map sending one color class to $u$ and the other to $v$ has positive probability under this law. Indeed, in each source component the required target side has positive probability, and each required image within that side has positive conditional probability. Thus the minimum rank is two, since an edge always survives and the support contains a rank-two map. By Theorem~\ref{thm:mass} there are exactly two eventual classes almost surely. Moreover, if the first map is the one just described, the two color classes are its fibers and their images remain distinct forever. Every proper two-coloring therefore occurs as the eventual partition with positive probability. If at least two components have sides of unequal sizes, the signed-sum argument in Proposition~\ref{prop:imbalance} gives two such colorings with different profiles.
 \end{proof}
@@ -638,13 +643,13 @@ By Theorem~\ref{prop:minimal}, a nonconstant cardinality profile on six states r
 \end{corollary}
 
 \begin{proof}
-	Suppose the profile varies. By Theorem~\ref{prop:minimal} there are exactly two eventual classes almost surely. Every supported map sends each cyclic class into the next one in cyclic order, so trajectories starting in different cyclic classes remain in different classes at every step, hence can never coalesce. Thus the period is at most two, and at period two the eventual partition consists of the two cyclic classes and has fixed profile, so that $P$ is aperiodic. By the necessity argument in Theorem 5.2, at least two components of the kernel graph have sides of unequal size. Each requires at least three vertices, so on six vertices both are three-vertex paths. Taking $U_i=\{c_i\}$ and $V_i=L_i$ in \eqref{eq:paired-sums} gives the displayed identities.
+	Suppose the profile varies. By Theorem~\ref{prop:minimal} there are exactly two eventual classes almost surely. Since trajectories starting in distinct cyclic classes cannot meet, periodicity would force the two eventual classes to be the cyclic classes, giving a fixed profile. The necessity argument in Theorem~\ref{thm:paired-sums} gives at least two components with sides of unequal sizes. Each requires at least three vertices, so both are three-vertex paths. Taking $U_i=\{c_i\}$ and $V_i=L_i$ in \eqref{eq:paired-sums} gives the stated identities.
 	
-	Conversely, suppose $P$ is aperiodic and the identities hold. Regard each triple as a path with center $c_i$ and leaves $L_i$. Use the random map $F$ constructed in the proof of Theorem~\ref{thm:paired-sums}. The construction applies when entries vanish, since a side of zero row mass is never selected. Its law is consistent with $P$, each supported map preserves edges, and the restrictions of $F$ to the two paths are independent.
+	Conversely, suppose $P$ is aperiodic and the identities hold. Regard each triple as a path with center $c_i$ and leaves $L_i$. The construction of $F$ in the proof of Theorem~\ref{thm:paired-sums} still applies, since a side of zero row mass is never selected. The resulting law is consistent with $P$, each supported map preserves edges, and the restrictions of $F$ to the two paths are independent.
 	
-	The two paths must have a common possible destination in one step. Otherwise each has a unique destination path and these destinations are distinct. Irreducibility would then force the paths to alternate at every step, contrary to aperiodicity. By independence, some supported map $f$ sends both paths into a single path. By irreducibility there is a word $g$ of supported maps taking one leaf of that path to a center. Then $g$ sends the middle vertex of the path to a leaf, whose only neighbor is that center, so that $g$ sends both leaves to the same center. It follows that $g\circ f$ has rank two, since its image lies in an edge and every supported word preserves edges.
+	Some transition stays within one path, say the first, since otherwise the paths would alternate at every step. Irreducibility gives a transition from the second path to the first. By independence, both transitions occur under some supported map $f$, which therefore sends both paths into the first. By irreducibility there is a word $g$ of supported maps sending a leaf of the first path to a center. Then $g(c_1)$ is a leaf whose only neighbor is that center, so $g$ sends both leaves to the same center. Thus $h=g\circ f$ maps $S$ onto an edge.
 	
-	The fibers of a rank-two word give a proper two-coloring. Up to interchange of colors the two paths have just two such colorings, with profiles $(2,4)$ and $(3,3)$. Suppose all rank-two words have the same fiber partition $\cC$, and fix one such word $h$. For every supported map $f$, the word $h\circ f$ also has rank two, so its fiber partition is again $\cC$. Thus $f$ either preserves both colors or interchanges them. Choose one vertex of the first color on each path. Their image colors under $F$ are independent and agree almost surely, so they are constant. If that constant is the first color, the two color classes are closed, contrary to irreducibility. If it is the second, the colors alternate at every step, contrary to aperiodicity. Both fiber partitions therefore occur. Each occurs with positive probability as the eventual partition, since its word can occur at the start and the two endpoints of its image edge remain adjacent under all subsequent maps.
+	The fibers of $h$ give a proper two-coloring. On each path $F$ either preserves the colors or interchanges them. Since the actions on the two paths are independent, almost sure agreement would force both to be deterministic. The color classes would then be closed or would alternate, contrary to irreducibility or aperiodicity, respectively. Hence some supported map $u$ interchanges the colors on exactly one path. Of the words $h$ and $h\circ u$, one identifies the two centers and the other separates them, giving profiles $(2,4)$ and $(3,3)$, respectively. Either word can occur at the start with positive probability, and the endpoints of its image edge remain adjacent thereafter.
 	
 	When $P=\1\pi$, irreducibility gives $\pi_y>0$ for every $y$, so $P$ is aperiodic and the two identities both reduce to $\pi_{c_j}=\sum_{y\in L_j}\pi_y$ for each $j$.
 \end{proof}
@@ -671,6 +676,9 @@ Given a family $\mathcal G$ of maps on $S$, Grimmett and Holmes \cite[Questions~
 More generally, Corollary~\ref{cor:problem38} below gives $\mathbb Q\bigl(\mathcal P(\operatorname{End}(H))\bigr)=0$ for every loopless graph $H$ on $S$ with at least one edge, since every composition of endomorphisms keeps the endpoints of that edge distinct.
 
 \section{Possible numbers of coalescence classes}\label{sec:numbers}
+
+It was proved above that for a fixed grand coupling $\mu$ the number $k(\mu)$ of eventual classes is almost surely constant, although their cardinalities need not be. We now consider the possible values of $k(\mu)$ as $\mu$ ranges over the grand couplings of a given transition matrix $P$ (cf. Grimmett and Holmes \cite[Question~3.3(1)]{GH}). We have already encountered a special case of this question in Theorem~\ref{thm:paired-sums}, where, for strictly positive $P$, we obtained a criterion for $2\in K(P)$.
+
 Throughout this section, we take $S=\{1,\ldots,n\}$ and write $\pi_P$ for the stationary distribution of $P$.
 
 Theorem~\ref{thm:mass} imposes a restriction on every member of $K(P)$. If $r\in K(P)$, then $S$ admits a partition into $r$ nonempty sets, each of $\pi_P$-mass $1/r$ (see also \cite[Corollary~3.15]{CEM}).\footnote{For every $r\in K(P)$, each state lies in a block of stationary mass $1/r$, so $\max_{x\in S}\pi_P(x)\leq 1/r$. In particular, if any state has stationary mass greater than $1/2$, then $K(P)=\{1\}$. Both observations appear in Grimmett and Holmes \cite[Theorem~3.5(a) and Remark~3.7]{GH}.} In particular,
@@ -752,7 +760,9 @@ The rows are independent, so their joint law has the product of these densities.
 \end{proof}
 
 \subsection{Matrices with identical rows}
-For the matrices used in the counterexample, the equal mass partition condition is also sufficient. The following construction gives all possible numbers of classes and works for arbitrary positive real stationary weights.
+
+
+By Corollary~\ref{cor:problem38}, we have $K(P)=\{1\}$ for $\mathbb Q$-almost every $P$. For the six-state matrix $P$ of \eqref{eq:mainP}, however, we have $1,2\in K(P)$ by Remark~\ref{rem:theta}. To determine whether these exhaust $K(P)$, we now consider more generally the case of a strictly positive transition matrix with identical rows. For such matrices the equal mass partition condition is also sufficient.
 
 \begin{theorem}\label{thm:identical}
 Let $\pi$ be a strictly positive probability vector on $S$, and let $P=\1\pi$. For $1\leq r\leq n$,
@@ -804,9 +814,9 @@ Grimmett and Holmes \cite[Example~6.2]{GH} give a coupling of the uniform matrix
 	\PP\{y\in R\}=M_{ij}\frac{\pi_y}{\pi(A_i\cap B_j)}=r\pi_y.
 	\]
 	
-	Independently of $R$, select $\mathcal A$ with probability $\theta$ and $\mathcal B$ otherwise. Map the blocks of the selected partition to the points of $R$ by a uniformly chosen bijection, and let $F(x)$ be the point assigned to the block containing $x$. Then $\PP\{F(x)=y\}=\PP\{y\in R\}/r=\pi_y$ for every $x,y\in S$, so the law of $F$ is consistent with $P$.
+	Independently of $R$, select $\mathcal A$ with probability $\theta$ and $\mathcal B$ otherwise. Map the blocks of the selected partition to the points of $R$ by a uniformly chosen bijection, and let $F(x)$ be the point assigned to the block containing $x$. Then $\PP\{F(x)=y\}=\PP\{y\in R\}/r=\pi_y$ for every $x,y\in S$, so the law $\mu$ of $F$ is consistent with $P$.
 	
-	Use independent copies of $F$ at successive times. The image of each supported map meets every block of either partition exactly once, so the next map sends that image bijectively onto its own image. It follows by induction that $F_t\circ\cdots\circ F_1$ has the same fibers as $F_1$ for every $t\ge1$. These fibers are the blocks of the partition selected at time one.
+Let $F_1,F_2,\ldots$ be any sequence of maps in $\operatorname{supp}(\mu)$. The image of each $F_t$ meets every block of either partition exactly once, so $F_{t+1}$ maps $F_t(S)$ bijectively onto $F_{t+1}(S)$. It follows by induction that $F_t\circ\cdots\circ F_1$ has the same fibers as $F_1$ for every $t\ge1$. These fibers are the blocks of the partition selected at time one.
 	
 	Finally, Theorem~\ref{thm:mass} gives mass $1/r$ to every eventual block almost surely. A nonconstant profile therefore yields two equal-mass partitions with different profiles, and the construction above realizes any such pair.
 \end{proof}
@@ -842,6 +852,8 @@ Since each state has stationary mass $1/8$ or $1/4$, every subset of $S$ has mas
 \]
 Each block has stationary mass $1/4$, so Theorem~\ref{thm:identical} gives a coupling of $P$ with precisely these eventual classes.
 
+
+In fact, if $k(\mu)=4$, then the profile is almost surely $(1,1,2,2)$, since states $2$ and $5$ each have stationary mass $1/4$ and hence form singleton classes by Theorem~\ref{thm:mass}. Thus, of the three values in \eqref{eq:sixK}, only $k(\mu)=2$ is compatible with a nonconstant cardinality profile.
 
 
 
