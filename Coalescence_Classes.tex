@@ -86,7 +86,7 @@ University of Maryland, Baltimore County, Baltimore, MD 21250, USA.
 \vspace{-1.5em}
 
 \begin{abstract}
-We construct an i.i.d.\@ random map grand coupling of a strictly positive six-state transition matrix with identical rows for which the eventual coalescence classes have cardinalities (2,4) or (3,3), each with probability 1/2, yielding a negative answer to Open Problem 3.11 of Grimmett and Holmes, \emph{Coalescence in Markov Chains} (2026). An elementary pathwise graph-theoretic proof uses two proper colorings of the disjoint union of two three-vertex paths; and by a separate argument, we obtain a second counterexample by splitting states in Grimmett and Holmes' four-state example. For irreducible chains, we use the classical equal stationary mass theorem to prove the minimality of six states and, more generally, the sharp lower bound of $r+4$ states for a nonconstant profile with $r\geq2$ eventual classes. This same mass constraint gives an affirmative answer to Open Problem 3.8: Lebesgue-almost every strictly positive transition matrix admits only couplings with one eventual class. For matrices with identical rows, a coupling with precisely $r$ eventual coalescence classes exists if and only if its state space admits a partition into $r$ sets of equal stationary mass.
+We construct an i.i.d.\@ random map grand coupling of a strictly positive six-state transition matrix with identical rows for which the eventual coalescence classes have cardinalities (2,4) or (3,3), each with probability 1/2, yielding a negative answer to Open Problem 3.11 of Grimmett and Holmes, \emph{Coalescence in Markov Chains} (2026). A pathwise graph-theoretic proof uses two proper colorings of the disjoint union of two three-vertex paths. We characterize the irreducible six-state transition matrices admitting a nonconstant cardinality profile. For irreducible chains, we use the classical equal stationary mass theorem to prove the minimality of six states and, more generally, the sharp lower bound of $r+4$ states for a nonconstant profile with $r\geq2$ eventual classes. This same mass constraint gives an affirmative answer to Open Problem 3.8: Lebesgue-almost every strictly positive transition matrix admits only couplings with one eventual class. For matrices with identical rows, a coupling with precisely $r$ eventual coalescence classes exists if and only if its state space admits a partition into $r$ sets of equal stationary mass.
 \end{abstract}
 {\small\noindent\textbf{Keywords:} Markov chains; grand couplings; coalescence; random mappings; transformation semigroups.\par}
 
@@ -110,7 +110,7 @@ If two trajectories $X_t^i$ and $X^j_t$ coincide at state $x$ at time $t$, then 
 \]
 defines an equivalence relation on $S$. Denote by $\mathcal C_\infty$ the random partition of $S$ induced by $\sim$. For an arbitrary partition $\cC$ of $S$, we define its profile $\prof(\cC)$ to be the tuple of its block cardinalities arranged in nondecreasing order with repetitions retained. 
 
-Grimmett and Holmes \cite[Open Problem 3.11]{GH} ask whether the profile $\prof(\cC_\infty)$ must be deterministic under a fixed law $\mu$. Although the number of eventual classes is almost surely constant, as follows from the elementary minimum rank argument recalled in Section~\ref{sec:mass}, the following construction shows that their sizes need not be.
+Grimmett and Holmes \cite[Open Problem 3.11]{GH} ask whether the profile $\prof(\cC_\infty)$ must be deterministic under a fixed law $\mu$. Although the number of eventual classes is almost surely constant, as follows from their elementary minimum rank argument \cite[Theorem~3(a)]{GH2021} recalled in Section~\ref{sec:mass}, the following construction shows that their sizes need not be.
 
 \begin{theorem}\label{thm:main}
 There exists a probability measure $\mu$ supported on sixteen maps of $\{1,2,3,4,5,6\}$, each of probability $1/16$, consistent with
@@ -129,15 +129,17 @@ For every irreducible Markov chain on at most five states and every consistent i
 \end{theorem}
 
 
-Previous examples have shown that an eventual partition can be random even when its cardinality profile is fixed. For instance, in the four-state coupling of Grimmett and Holmes \cite[Example 3.10]{GH}, the two possible partitions both have profile $(2,2)$, and the two minimum rank partitions in the six-state example of Budzban and Feinsilver \cite[Sections 3--4]{BF} likewise share the profile $(2,2,2)$. By contrast, the foregoing construction produces different cardinality profiles under a single coupling law. Corollary~\ref{cor:encoding} shows more generally how a finite state-splitting lift can convert a nonconstant eventual partition into a nonconstant cardinality profile.
+Previous examples have shown that an eventual partition can be random even when its cardinality profile is fixed. For instance, in the four-state coupling of Grimmett and Holmes \cite[Example 3.10]{GH}, the two possible partitions both have profile $(2,2)$, and the two minimum rank partitions in the six-state example of Budzban and Feinsilver \cite[Sections 3--4]{BF} likewise share the profile $(2,2,2)$. By contrast, the present construction produces different cardinality profiles under a single coupling law. Corollary~\ref{cor:encoding} shows more generally how a finite state-splitting lift can convert a nonconstant eventual partition into a nonconstant cardinality profile.
 
 In a July 2026 GitHub preprint, Kabbash \cite{Kabbash} produced a different six-state counterexample on the same pair of three-vertex paths and proved the minimality of six states by exhaustive enumeration. In contrast to that of Kabbash, the transition matrix of Theorem~\ref{thm:main} is strictly positive with identical rows, and the probabilities of the two profiles can be varied while keeping this matrix fixed (cf. Remark~\ref{rem:theta}). 
 
 Using the classical equal stationary mass theorem, we show that the least number of states on which an irreducible chain admits \(r\ge2\) eventual classes of varying sizes is \(r+4\), attained by a strictly positive matrix with identical rows. Minimizing $r+4$ over $r\geq2$ then gives the six-state lower bound, thereby supplying the structural proof sought in \cite[Section~7.5]{Kabbash}. We also characterize the strictly positive transition matrices admitting two classes of varying sizes. On six states, an irreducible transition matrix admits a nonconstant cardinality profile precisely when it is aperiodic and its entries satisfy the identities of Corollary~\ref{cor:six-matrix} for some division of the states into two triples.
 
-The equal stationary mass theorem is then applied to two questions regarding the possible number of classes. For Lebesgue-almost every transition matrix $P$ with a prescribed strongly connected support, the eventual partition under any coupling of $P$ almost surely coincides with the partition into cyclic classes. Theorem~\ref{thm:generic} and Corollary~\ref{cor:problem38} give an affirmative answer to Open Problem 3.8 of \cite{GH}, and Theorem~\ref{thm:identical} determines the possible class counts for every strictly positive matrix with identical rows. In particular, the uniform transition matrix on $n$ states admits a consistent coupling with exactly $r$ eventual classes if and only if $r$ divides $n$. Grimmett and Holmes \cite[Section~6]{GH} established this characterization for $n\leq 4$ and left the $n>4$ case open.
+In a \href{https://github.com/neophyte577/3.11-counterexample/blob/5d91cb189a5b7b161013e7e5f61546868b314de1/grimmett-3.11.pdf}{preliminary version of this paper} dated 26 September 2026, we used the equal stationary mass theorem to give an affirmative answer to Open Problem~3.8 of Grimmett and Holmes \cite{GH}, reproduced here as Corollary~\ref{cor:problem38}. Shmalo \cite[Theorems~1.1 and~1.2]{Shmalo} subsequently gave a different proof by showing that the exceptional matrices lie in a finite union of proper affine hyperplanes. In Theorem~\ref{thm:generic}, we combine the equal stationary mass theorem with this affine condition to extend the hyperplane conclusion to arbitrary strongly connected supports. For Lebesgue-almost every transition matrix $P$ with a prescribed strongly connected support, the eventual partition under any grand coupling of $P$ almost surely coincides with the partition into cyclic classes.
 
-Section~\ref{sec:six} gives the six-state construction and its proof, then determines when the choice of a proper two-coloring of a bipartite graph can change the cardinality profile. Section~\ref{sec:splitting} shows how splitting states in the four-state example of Grimmett and Holmes produces a second counterexample, and how randomizing the orientation before splitting recovers the coupling of Theorem~\ref{thm:main}. Section~\ref{sec:mass} proves the equal stationary mass theorem and determines the minimum number of states for each prescribed number of classes. Section~\ref{sec:twoclasses} determines when a strictly positive matrix admits a coupling with exactly two eventual classes and when their sizes can vary. Corollary~\ref{cor:endomorphism-matrices} also answers Questions~7.1 and~7.4 of \cite{GH} for the endomorphisms of a disjoint union of complete bipartite graphs. For matrices with identical rows, Section~\ref{sec:numbers} determines the possible class counts and shows how to realize any two equal-mass partitions with the same number of blocks under one coupling, recovering the sixteen-map law of Theorem~\ref{thm:main}.
+Theorem~\ref{thm:identical} determines the possible class counts for every strictly positive matrix with identical rows. In particular, the uniform transition matrix on $n$ states admits a consistent coupling with exactly $r$ eventual classes if and only if $r$ divides $n$. Grimmett and Holmes \cite[Section~6]{GH} established this characterization for $n\leq 4$ and left the $n>4$ case open.
+
+Sections~\ref{sec:six} and~\ref{sec:splitting} give the graph-theoretic and state-splitting constructions, respectively. Section~\ref{sec:mass} establishes the sharp lower bound on the number of states needed for a nonconstant cardinality profile with a prescribed number of eventual classes. Section~\ref{sec:twoclasses} treats the two-class problem for a prescribed transition matrix and, in Corollary~\ref{cor:endomorphism-matrices}, answers Questions~7.1 and~7.4 of \cite{GH} for the endomorphisms of a disjoint union of complete bipartite graphs. Section~\ref{sec:numbers} concerns the possible numbers of coalescence classes and shows, for strictly positive matrices with identical rows, how to realize any two equal-mass partitions with the same number of blocks under a single coupling.
 
 \section{The six-state construction}\label{sec:six}
 Consider the simple undirected graph $G$ with vertex set $S$ and edge set
@@ -168,15 +170,15 @@ For either $b\in\{0,1\}$, every edge has one endpoint in $A_b$ and one in $S\set
  \node at (1,-1.9) {profile $(3,3)$};
  \end{scope}
 \end{tikzpicture}
-\caption{The two proper two-colorings of $G$ up to global color reversal. Orchid vertices form $A_b$, and sea foam green vertices form $S\setminus A_b$. Reversing the colors on the second component changes the profile from $(2,4)$ to $(3,3)$, while every edge still joins differently colored vertices.}\label{fig:colors}
+\caption{The two proper two-colorings of $G$ up to global color reversal. Orchid vertices form $A_b$, and sea foam green vertices form $S\setminus A_b$. Reversing the colors on the second component changes the profile from $(2,4)$ to $(3,3)$ while every edge joins differently colored vertices.}\label{fig:colors}
 \end{figure}
 
 Let $\vec E=\{(u,v):\{u,v\}\in E\}$ denote the set of oriented edges of $G$. Choose $B$ uniformly from $\{0,1\}$ and, independently, $(U,V)$ uniformly from the eight elements of $\vec E$. Define
 \begin{equation}\label{eq:map}
  f_{b,u,v}(x)=
  \begin{cases}
- u,&x\in A_b,\\
- v,&x\notin A_b.
+ u: &x\in A_b\\
+ v: &x\notin A_b.
  \end{cases}
 \end{equation}
 Denote by $\mu$ the distribution of the random map $f_{B,U,V}$. Sixteen choices of $f_{b,u,v}$ give sixteen distinct maps: The two values of $b$ have different fiber partitions, and for fixed $b$, the values on the two parts recover the ordered pair $(u,v)$. Equivalently, in the notation $(f(1),\ldots,f(6))$, they have the forms
@@ -191,7 +193,7 @@ The degrees of the six vertices of $G$ are $(1,2,1,1,2,1)$. Since every oriented
 \begin{equation}\label{eq:endpoint}
  \PP(U=j)=\PP(V=j)=\frac{\deg_G(j)}{8}=\pi_j.
 \end{equation}
-For fixed $x$ and fixed $b$, the output $f_{b,U,V}(x)$ is either $U$ or $V$ according respectively to whether $x \in A_b$ or $ x \notin A_b$. Both endpoint distributions are $\pi$, giving
+For fixed $x$ and fixed $b$, the output $f_{b,U,V}(x)$ is either $U$ or $V$ according to whether $x \in A_b$ or $ x \notin A_b$. Both endpoint distributions are $\pi$, giving
 \[
  \PP(F_t(x)=j\mid B_t=b)=\pi_j,
 \]
@@ -221,7 +223,7 @@ The matrix assertions were established above. The first map $F_1$ sends $A_{B_1}
 \begin{equation}\label{eq:fibers}
     \cC_\infty=\{A_{B_1},S\setminus A_{B_1}\}.
 \end{equation}
-The cardinalities of $A_0$ and its complement are $4$ and $2$; those of $A_1$ and its complement are $3$ and $3$. Then since $B_1$ is uniform on $\{0,1\}$, \eqref{eq:mainlaw} follows.
+The cardinalities of $A_0$ and its complement are $4$ and $2$; those of $A_1$ and its complement are $3$ and $3$. Since $B_1$ is uniform on $\{0,1\}$, \eqref{eq:mainlaw} follows.
 
 For minimality, a nonconstant profile requires $r\geq2$ eventual classes. Theorem~\ref{prop:minimal} below then gives $n\geq r+4\geq6$.
 \end{proof}
@@ -295,14 +297,14 @@ Figure~\ref{fig:trajectories} illustrates how trajectories from distinct coalesc
 \vspace{3mm}
 
 \begin{remark}[The profile law can vary while $P$ stays fixed]\label{rem:theta}
-To see how a single particularly simple transition matrix can support markedly different joint stochastic behavior, replace the fair choice of $B$ by $\PP(B=0)=\theta$ with $\theta \in [0,1]$, retaining the independent uniform choice of oriented edge. Equation~\eqref{eq:endpoint} then gives the same matrix $P$, whereas the probabilities of the profiles $(2,4)$ and $(3,3)$ are now given by $\theta$ and $1-\theta$. Choosing the constant map $x\mapsto J$ with $J\sim\pi$ also yields the same $P$.
+To see how a single particularly simple transition matrix can support markedly different joint stochastic behavior, replace the uniform choice of $B$ by $\PP(B=0)=\theta$ with $\theta \in [0,1]$, retaining the independent uniform choice of oriented edge. Equation~\eqref{eq:endpoint} then gives the same matrix $P$, whereas the probabilities of the profiles $(2,4)$ and $(3,3)$ are now given by $\theta$ and $1-\theta$. Choosing the constant map $x\mapsto J$ with $J\sim\pi$ also yields the same $P$.
 \end{remark}
 
 \subsection{A general construction from bipartite graphs}\label{sec:graphs}
-Let $G=(S,E)$ be a finite simple bipartite graph with at least one edge and no isolated vertices and write $m=|E|$. A subset $A\subset S$ will be called a color class if every edge has exactly one endpoint in $A$. Let $\rho$ be any probability law on such subsets. Choose $A\sim\rho$ independently of oriented edge $(U,V)$ and define $f_{A,U,V}$ by \eqref{eq:map}, with $A$ in place of $A_b$. For any probability vector $\pi$ on $S$ and any subset $A\subseteq S$, write $\pi(A)=\sum_{j\in A}\pi_j$.
+Let $G=(S,E)$ be a finite simple bipartite graph with at least one edge and no isolated vertices and write $m=|E|$. A subset $A\subset S$ will be called a color class if every edge has exactly one endpoint in $A$. Let $\rho$ be any probability law on such subsets. Choose $A\sim\rho$, then independently choose $(U,V)$ uniformly from the $2m$ oriented edges of $G$. Define $f_{A,U,V}$ by \eqref{eq:map}, with $A$ in place of $A_b$. For any probability vector $\pi$ on $S$ and any subset $A\subseteq S$, write $\pi(A)=\sum_{j\in A}\pi_j$.
 
 \begin{proposition}\label{prop:graph}
-The resulting independent random map coupling has
+For every probability distribution $\rho$ on the color classes of $G$, the law of $f_{A,U,V}$ is a grand coupling of the same transition matrix $P$, given by
 \begin{equation}\label{eq:graphP}
  P_{ij}=\pi_j=\frac{\deg_G(j)}{2m}>0.
 \end{equation}
@@ -342,7 +344,7 @@ Assume $\rho$ gives positive probability to every proper two-coloring. The profi
 \begin{proof}
 If at most one $\delta_i$ is positive, then $|\sum_i\varepsilon_i\delta_i|$ is independent of the signs. If at least two are positive, let $D=\sum_i\delta_i$ and choose $j$ with $0<\delta_j<D$. All positive signs give absolute sum $D$, and reversing only the $j$th sign gives $|D-2\delta_j|<D$. Both choices have positive probability and yield different profiles.
 
-A connected bipartite graph with an edge and unequal bipartition sizes has at least three vertices. Two such components require at least six vertices. The graph in \eqref{eq:edges} attains that bound. Theorem~\ref{prop:minimal} below proves the same lower bound for all finite irreducible independent random map couplings by a different argument.
+A connected bipartite graph with an edge and unequal bipartition sizes has at least three vertices. Two such components require at least six vertices. The graph in \eqref{eq:edges} attains that bound. Theorem~\ref{prop:minimal} gives a different proof of the same lower bound for all grand couplings of finite irreducible chains.
 \end{proof}
 
 For an explicit infinite family, let $G$ be the disjoint union of two stars $K_{1,d}$, with $d\geq2$. Choose with equal probabilities between putting both centers in one color class and putting one center together with the leaves of the other star. Proposition~\ref{prop:graph} gives profiles
@@ -354,7 +356,7 @@ each with probability $1/2$. The two centers each have stationary mass $1/4$; ea
 \section{State splitting and the four-state example of Grimmett \& Holmes}\label{sec:splitting}
 The preceding construction is not the only way to obtain varying cardinalities. A general state-splitting operation turns randomness of membership in a partition into randomness of ordinary cardinalities. 
 
-Let $S$ be a finite state space with a random map coupling $F_t$. Replace each $x\in S$ by a nonempty finite set $T_x$, with the sets $T_x$ pairwise disjoint, and let
+Let $(F_t)_{t\geq1}$ be a random map coupling of a transition matrix $P$ on a finite state space $S$, and let $\pi$ be a stationary distribution of $P$. Replace each $x\in S$ by a nonempty finite set $T_x$, with the sets $T_x$ pairwise disjoint, and let
 \[
 T=\bigsqcup_{x\in S}T_x,\hspace{2mm} q:T\longrightarrow S,\quad q(y)=x\text{ for }y\in T_x.
 \]
@@ -401,11 +403,10 @@ This operation also preserves the stationary mass of each block:
 \begin{equation}\label{eq:liftmass}
 	\widetilde\pi(q^{-1}(C))=\pi(C).
 \end{equation}
-The cardinality of the lifted block is
-$|q^{-1}(C)|=\sum_{x\in C}m_x$. We can choose the multiplicities so that distinct subsets of $S$ have distinct sums, so that the size of each lifted block identifies the original block, and the lifted cardinality profile determines the original partition, as used in the following corollary:
+However, the multiplicities can be chosen so that the cardinality $|q^{-1}(C)|=\sum_{x\in C}m_x$ of each lifted block uniquely determines the original block $C$.
 
 \begin{corollary}\label{cor:encoding}
-	Any independent random map coupling of a finite irreducible chain whose eventual partition is not almost surely constant admits a finite state-splitting lift whose eventual cardinality profile is not almost surely constant.
+	Any grand coupling of a finite irreducible chain whose eventual partition is not almost surely constant admits a finite state-splitting lift whose eventual cardinality profile is not almost surely constant.
 \end{corollary}
 \begin{proof}
 	Enumerate $S=\{1,\ldots,n\}$ and take $m_x=2^{x-1}$. Distinct subsets of $S$ have distinct sums of the $m_x$ by uniqueness of binary expansion. Thus the multiset of block sums uniquely determines the original unordered partition. Two distinct partitions of positive probability give two distinct lifted profiles of positive probability. Proposition~\ref{prop:split} supplies the required irreducible coupling.
@@ -430,7 +431,7 @@ both with profile $(2,2)$. Take equal probabilities on the four maps. Directly f
 		1/4&1/4&1/4&1/4
 	\end{pmatrix}.
 \end{equation}
-Note that $P_0$ is irreducible, aperiodic, and doubly stochastic. Each map has image either $\{1,2\}$ or $\{3,4\}$, and every map separates both of these pairs. Thus the first map fixes the eventual partition, and the two possibilities in \eqref{eq:GHparts} each have probability $1/2$.
+Note that $P_0$ is irreducible, aperiodic, and doubly stochastic. Each map has image either $\{1,2\}$ or $\{3,4\}$, and every map separates both of these pairs. Thus the first map fixes the eventual partition, and the two possibilities in \eqref{eq:GHparts} each have probability $1/2$. In fact, since $P_0$ is doubly stochastic and hence has uniform stationary distribution, it follows from Corollary~\ref{cor:uniform} below that no grand coupling of $P_0$ can have a nonconstant cardinality profile.
 
 Now choose multiplicities
 \begin{equation}\label{eq:multiplicities}
@@ -445,7 +446,7 @@ with uniform section choices in each fiber. There are six lifted states with blo
 \end{array}
 \]
 
-\noindent The two lifted partitions are illustrated in Figure~\ref{fig:state-splitting}. Finally, note that every state-splitting lift of \(P_0\) inherits its zero transitions by \eqref{eq:liftP}, so obtaining the same profile law with a strictly positive transition matrix as in Theorem 1.1 requires a different construction.
+\noindent The two lifted partitions are illustrated in Figure~\ref{fig:state-splitting}. Finally, note that every state-splitting lift of \(P_0\) inherits its zero transitions by \eqref{eq:liftP}, so obtaining the same profile law with a strictly positive transition matrix as in Theorem~\ref{thm:main} requires a different construction.
 
 
 \begin{figure}[!htbp]
@@ -491,9 +492,9 @@ To recover the coupling of Theorem~\ref{thm:main}, it suffices to randomize the 
 Now apply the same split as in Figure~\ref{fig:state-splitting} and number the lifted states $1,\ldots,6$ in the order $(1_a,2,1_b,3_a,4,3_b)$. Under this labeling, the block containing state $1$ is $A_0$ when the base partition is $\cD_0$ and $A_1$ when it is $\cD_1$, as in \eqref{eq:colors}. Each base image pair contains one split state. Choosing its representative gives the two edges of the first path in Figure~\ref{fig:colors} when the base pair is $\{1,2\}$, and the two edges of the second path when it is $\{3,4\}$. Thus, for either choice of $A_b$, the ordered images of $A_b$ and its complement are uniform on the eight oriented edges of $G$. Each of the sixteen maps $f_{b,u,v}$ in \eqref{eq:map} therefore occurs with probability $1/16$, exactly as in Theorem~\ref{thm:main}.
 
 \section{Equal stationary masses and minimum number of states}\label{sec:mass}
-The equality of masses in Proposition~\ref{prop:graph} reflects a classical fact about finite random mappings. Equal-weight partitions occur in Friedman's road coloring analysis \cite[Theorem 2.1]{Friedman}. The equal-mass formula for the fibers of a map of minimum rank appears in Steinberg \cite[Theorem~10.4]{Steinberg}, Yano \cite[Theorem~5]{Yano}, and Budzban and Feinsilver \cite[Theorem~4.8]{BF}. For irreducible positive recurrent chains on countable state spaces, Chemnitz, Engel, and Olicón-Méndez \cite[Proposition~3.14]{CEM} prove that the eventual coalescence classes, which they call synchronizing classes, have equal stationary mass. We produce here a self-contained finite-state proof that passes from the fibers of minimum rank maps to the eventual classes and applies also when $P$ is periodic.
+The equality of masses in Proposition~\ref{prop:graph} reflects a classical fact about finite random mappings. Equal-weight partitions occur in Friedman's road coloring analysis \cite[Theorem 2.1]{Friedman}. The equal-mass formula for the fibers of a map of minimum rank appears in Steinberg \cite[Theorem~10.4]{Steinberg}, Yano \cite[Theorem~5]{Yano}, and Budzban and Feinsilver \cite[Theorem~4.8]{BF}. For irreducible positive recurrent chains on countable state spaces, Chemnitz, Engel, and Olicón-Méndez \cite[Proposition~3.14]{CEM} prove that the eventual coalescence classes, which they call synchronizing classes, have equal stationary mass. We produce here a self-contained finite-state proof which passes from the fibers of minimum rank maps to the eventual classes and applies also when $P$ is periodic.
 
-Let $\cA=\supp\mu$ and let $\cT$ be the finite semigroup of nonempty compositions of maps from $\cA$. For $g\in\cT$, define its rank to be $|g(S)|$, and define
+Let $\cA=\supp\mu$ and let $\cT$ be the finite semigroup of nonempty compositions of maps from $\cA$. For $x,y\in S$ and $t\geq1$, we have $(P^t)_{xy}>0$ if and only if some word of length $t$ in $\cA$ sends $x$ to $y$. Indeed, $(P^t)_{xy}=\PP\{H_t(x)=y\}$, and by independence every word of length $t$ in $\cA$ occurs with positive probability. For $g\in\cT$, define its rank to be $|g(S)|$, and define
 \begin{equation}\label{eq:minrank}
  r=\min_{g\in\cT}|g(S)|.
 \end{equation}
@@ -543,16 +544,19 @@ By independence, the probability that none of the first $N$ disjoint blocks matc
 Trajectories starting in the same fiber of $H_T$ have coalesced by time $T$. If trajectories starting in distinct fibers were to coalesce at some time $t>T$, then $H_t$ would have rank less than $r$, contrary to the definition of $r$, so that the fibers of $H_T$ are precisely the blocks of $\cC_\infty$. 
 \end{proof}
 
-Note that the eventual number of classes equals the minimum rank even when $P$ is
-reducible, since irreducibility was used only to identify the limit of
-the Ces\`aro averages with $\pi$ in the proof of \eqref{eq:equalmass}.
+Following Grimmett and Holmes \cite{GH}, denote by $k(\mu)$ the almost surely constant number of eventual coalescence classes under $\mu$. The identity $k(\mu)=r$, with $r$ as in \eqref{eq:minrank}, holds even when $P$ is reducible, since irreducibility was used only to identify the limit of the Ces\`aro averages with $\pi$ in the proof of \eqref{eq:equalmass}.
 
+For an irreducible transition matrix $P$, let
+\begin{equation}\label{eq:Kdefinition}
+	K(P)=\{k(\mu):\mu\text{ is consistent with }P\}.
+\end{equation}
+Choosing the values $F(x)$ independently with $\PP(F(x)=y)=P_{xy}$ always gives a consistent law, so that $K(P)\neq\varnothing$.
 \begin{corollary}\label{cor:uniform}
-If $\pi$ is uniform on $n$ states, then the minimum rank $r$ of every grand coupling divides $n$, and its eventual cardinality profile is almost surely
+Let $P$ be irreducible with stationary distribution $\pi$. If $\pi$ is uniform on $n$ states (or equivalently if $P$ is doubly stochastic), then the minimum rank $r$ of every grand coupling divides $n$, and its eventual cardinality profile is almost surely
 \[
     \prof(\cC_\infty)=(n/r,\ldots,n/r)
 \]
-with $r$ entries. A random eventual profile for an irreducible chain requires a nonuniform stationary distribution.
+with $r$ entries.\footnote{The divisibility assertion can fail without irreducibility. For example, the maps $(1,2,2)$ and $(1,3,3)$, each chosen with probability $1/2$, yield a doubly stochastic transition matrix on three states with eventual classes $\{1\}$ and $\{2,3\}$.} Thus an irreducible chain can admit a grand coupling with a nonconstant cardinality profile only if its stationary distribution is nonuniform.
 \end{corollary}
 
 \begin{proof}
@@ -565,7 +569,7 @@ By Theorem~\ref{thm:mass}, almost surely there are exactly $r$ eventual blocks a
 \end{theorem}
 
 \begin{proof}
-	Fix a coupling with $r$ eventual classes. By Theorem~\ref{thm:mass}, each eventual block has stationary mass $1/r$. Since $\pi_x>0$ for every state $x$, then the singleton blocks are precisely the sets $\{x\}$ for which $\pi_x=1/r$, so that the number $q$ of nonsingleton blocks is fixed.
+	Fix a coupling eventual classes. By Theorem~\ref{thm:mass}, each eventual block has stationary mass $1/r$. Thus, if $\{x\}$ is a singleton block, then $\pi_x=1/r$. Conversely, if $\pi_x=1/r$, the block containing $x$ can contain no other state, since $\pi_y>0$ for every $y\in S$. Hence the singleton blocks are precisely the sets $\{x\}$ for which $\pi_x=1/r$, so that the number $q$ of nonsingleton blocks is fixed.
 	
 	Subtract one from each of the $r$ block sizes and discard the zeros. The remaining $q$ positive integers sum to $n-r$. For a fixed number of parts, an integer at most three has at most one partition into positive parts. Hence the profile is almost surely constant whenever $n-r\leq 3$. When $n-r=4$, the only two distinct partitions of four with the same number of parts are $1+3$ and $2+2$. Thus, if the profile varies at equality, there are $r-2$ singleton blocks, and the other two blocks have sizes $(2,4)$ or $(3,3)$.
 	
@@ -591,7 +595,7 @@ Let $H$ be the \emph{kernel graph} of the semigroup $\cT$ generated by the suppo
 \end{lemma}
 
 \begin{proof}
-	Let $g\in\cT$ have rank two. Its two fibers give a proper two-coloring of $H$, since $g$ identifies every pair in the same fiber. Its two image points form an edge, since a map identifying them would give a composition of rank one. By irreducibility, any vertex can be reached from an endpoint of this edge by a word of supported maps. Such a word preserves edges, so every vertex lies upon an edge.
+	Let $g\in\cT$ have rank two. Its two fibers give a proper two-coloring of $H$, since $g$ identifies every pair in the same fiber. Its two image points form an edge, since a map identifying them would give a composition of rank one. By irreducibility, any vertex can be reached from an endpoint of this edge by a word of supported maps. Such a word preserves edges, so every vertex is incident to an edge.
 	
 	Now consider two vertices on opposite sides of the same component. An odd path joins them, and every $f\in\cT$ sends this path to an odd walk in the bipartite graph $H$. The endpoints of an odd walk are distinct, so that no $f\in\cT$ identifies the two vertices. By the definition of $H$, they are adjacent.
 \end{proof}
@@ -607,7 +611,7 @@ Let $H$ be the \emph{kernel graph} of the semigroup $\cT$ generated by the suppo
 	\end{enumerate}
 	For strictly positive $P$, the existence of such a partition is also sufficient.
 	
-	More generally, if $P$ admits a grand coupling with exactly two eventual classes almost surely, then $S$ admits a partition satisfying (ii). For strictly positive $P$, the existence of a partition satisfying (ii) is equivalent to $2\in K(P)$ in the notation of Section~\ref{sec:numbers}.
+	More generally, if $2\in K(P)$, then $S$ admits a partition satisfying (ii). For strictly positive $P$, the existence of a partition satisfying (ii) is equivalent to $2\in K(P)$.
 \end{theorem}
 
 \begin{proof}
@@ -623,7 +627,7 @@ Let $H$ be the \emph{kernel graph} of the semigroup $\cT$ generated by the suppo
 \end{proof}
 
 
-By Theorem~\ref{prop:minimal}, a nonconstant cardinality profile on six states requires exactly two eventual classes. Kabbash \cite[Section~5.2]{Kabbash} identified the disjoint union of two three-vertex paths as the only possible kernel graph in this case. Note that this characterization also follows from Lemma~\ref{lem:ranktwo-graph} and the necessity argument in Theorem~\ref{thm:paired-sums}: At least two complete bipartite components must have sides of unequal size, and on six vertices the only possibility is that each has one vertex on one side and two on the other. On each path, the center forms one side of the bipartition and the two leaves form the other, giving profile $(2,4)$ when the centers have the same color and $(3,3)$ when they are oppositely colored. We now characterize which transition matrices can exhibit both colorings as eventual partitions under the same coupling.
+By Theorem~\ref{prop:minimal}, a nonconstant cardinality profile on six states requires exactly two eventual classes. Kabbash \cite[Section~5.2]{Kabbash} identified the disjoint union of two three-vertex paths as the only possible kernel graph in this case. On each path, the center forms one side of the bipartition and the two leaves form the other, giving profile $(2,4)$ when the centers have the same color and $(3,3)$ when they are oppositely colored. We now characterize which transition matrices can exhibit both colorings as eventual partitions under the same coupling.
 
 \begin{corollary}\label{cor:six-matrix}
 	An irreducible six-state transition matrix $P$ admits a grand coupling with a nonconstant cardinality profile if and only if $P$ is aperiodic and the states can be divided into two triples, each with a distinguished state $c_i$ and remaining pair $L_i$, such that for $i,j\in\{1,2\}$ and every $x\in L_i$,
@@ -634,16 +638,18 @@ By Theorem~\ref{prop:minimal}, a nonconstant cardinality profile on six states r
 \end{corollary}
 
 \begin{proof}
-	Suppose the profile varies. By Theorem~\ref{prop:minimal} there are exactly two eventual classes almost surely. Every supported map sends each cyclic class into the next one in cyclic order, so trajectories starting in different cyclic classes remain in different classes at every step, hence can never coalesce. Thus the period is at most two, and at period two the eventual partition consists of the two cyclic classes and has fixed profile, so that $P$ is aperiodic. By Theorem~\ref{thm:paired-sums}, at least two components of the kernel graph have sides of unequal sizes. Each requires at least three vertices, so on six vertices both are three-vertex paths. Taking $U_i=\{c_i\}$ and $V_i=L_i$ in \eqref{eq:paired-sums} gives the displayed identities.
+	Suppose the profile varies. By Theorem~\ref{prop:minimal} there are exactly two eventual classes almost surely. Every supported map sends each cyclic class into the next one in cyclic order, so trajectories starting in different cyclic classes remain in different classes at every step, hence can never coalesce. Thus the period is at most two, and at period two the eventual partition consists of the two cyclic classes and has fixed profile, so that $P$ is aperiodic. By the necessity argument in Theorem 5.2, at least two components of the kernel graph have sides of unequal size. Each requires at least three vertices, so on six vertices both are three-vertex paths. Taking $U_i=\{c_i\}$ and $V_i=L_i$ in \eqref{eq:paired-sums} gives the displayed identities.
 	
 	Conversely, suppose $P$ is aperiodic and the identities hold. Regard each triple as a path with center $c_i$ and leaves $L_i$. Use the random map $F$ constructed in the proof of Theorem~\ref{thm:paired-sums}. The construction applies when entries vanish, since a side of zero row mass is never selected. Its law is consistent with $P$, each supported map preserves edges, and the restrictions of $F$ to the two paths are independent.
 	
-	The two paths must have a common possible destination in one step. Otherwise each has a unique destination path and these destinations are distinct. Irreducibility would then force the paths to alternate at every step, contrary to aperiodicity. By independence, some supported map $f$ sends both paths into a single path. By irreducibility there is a word $g$ of supported maps taking one leaf of that path to a center. Then $g$ sends the middle vertex of the path to a leaf, whose only neighbor is that center. Thus $g$ sends both leaves to the same center. It follows that $g\circ f$ has rank two, since its image lies in an edge and every supported word preserves edges.
+	The two paths must have a common possible destination in one step. Otherwise each has a unique destination path and these destinations are distinct. Irreducibility would then force the paths to alternate at every step, contrary to aperiodicity. By independence, some supported map $f$ sends both paths into a single path. By irreducibility there is a word $g$ of supported maps taking one leaf of that path to a center. Then $g$ sends the middle vertex of the path to a leaf, whose only neighbor is that center, so that $g$ sends both leaves to the same center. It follows that $g\circ f$ has rank two, since its image lies in an edge and every supported word preserves edges.
 	
 	The fibers of a rank-two word give a proper two-coloring. Up to interchange of colors the two paths have just two such colorings, with profiles $(2,4)$ and $(3,3)$. Suppose all rank-two words have the same fiber partition $\cC$, and fix one such word $h$. For every supported map $f$, the word $h\circ f$ also has rank two, so its fiber partition is again $\cC$. Thus $f$ either preserves both colors or interchanges them. Choose one vertex of the first color on each path. Their image colors under $F$ are independent and agree almost surely, so they are constant. If that constant is the first color, the two color classes are closed, contrary to irreducibility. If it is the second, the colors alternate at every step, contrary to aperiodicity. Both fiber partitions therefore occur. Each occurs with positive probability as the eventual partition, since its word can occur at the start and the two endpoints of its image edge remain adjacent under all subsequent maps.
 	
-	There are $\tfrac12\binom{6}{3}3^2=90$ choices of the two triples and their distinguished states. When $P=\1\pi$, irreducibility gives $\pi_y>0$ for every $y$, so $P$ is aperiodic and the two identities both reduce to $\pi_{c_j}=\sum_{y\in L_j}\pi_y$ for each $j$.
+	When $P=\1\pi$, irreducibility gives $\pi_y>0$ for every $y$, so $P$ is aperiodic and the two identities both reduce to $\pi_{c_j}=\sum_{y\in L_j}\pi_y$ for each $j$.
 \end{proof}
+
+For a given irreducible, aperiodic six-state transition matrix $P$, it suffices to check the identities in Corollary~\ref{cor:six-matrix} for at most $90$ configurations. There are $\tfrac12\binom{6}{3}=10$ ways to partition the six states into two triples, and for each partition there are $3^2=9$ ways to choose one distinguished state in each triple.
 
 Given a family $\mathcal G$ of maps on $S$, Grimmett and Holmes \cite[Questions~7.1 and~7.4]{GH} ask which irreducible transition matrices admit a consistent law supported on $\mathcal G$, and what probability their random matrix law $\mathbb Q$ assigns to the set $\mathcal P(\mathcal G)$ of all such matrices. Under $\mathbb Q$, the transition matrix $P$ is obtained by drawing the entries of an array independently and uniformly from $(0,1)$ and then dividing each entry by the sum of its row.
 
@@ -657,21 +663,15 @@ Given a family $\mathcal G$ of maps on $S$, Grimmett and Holmes \cite[Questions~
 \begin{proof}
 	Suppose $F$ has law supported on $\operatorname{End}(H)$ and consistent with $P$. For $x\in U_i$ and $x'\in V_i$, the vertices $F(x)$ and $F(x')$ are adjacent. Thus $F(x)\in U_j$ if and only if $F(x')\in V_j$, and likewise with $U_j$ and $V_j$ interchanged. Taking probabilities gives \eqref{eq:paired-sums}.
 	
-	Conversely, suppose \eqref{eq:paired-sums} holds. The construction in the proof of Theorem~\ref{thm:paired-sums} assigns the two sides of each component to opposite sides of a single target component. Each state $z$ is assigned to a side $D$ with probability $P(z,D)$, and its image is then drawn from its row of $P$ conditional on $D$. A side of zero row mass is never assigned to $z$, so the construction applies also when $P$ has zero entries. The resulting map preserves every edge and possesses the prescribed transition probabilities.
+	Conversely, suppose \eqref{eq:paired-sums} holds. The construction in the proof of Theorem~\ref{thm:paired-sums} assigns the two sides of each component to opposite sides of a single target component. Each state $z$ is assigned to a side $D$ with probability $P(z,D)$, and its image is then drawn from its row of $P$ conditional on $D$. A side of zero row mass is never assigned to $z$, so the construction applies also when $P$ has zero entries. The resulting map preserves every edge and has the prescribed transition probabilities.
 	
-	Finally, fix $x\in U_1$ and $x'\in V_1$. The equality $P(x,U_1)=P(x',V_1)$ defines a proper hyperplane in the affine space of matrices with row sums one, since transferring mass in row $x$ from $V_1$ to $U_1$ changes only the left-hand side. The law $\mathbb Q$ is absolutely continuous on this space by \eqref{eq:rowdensity}, so this hyperplane has $\mathbb Q$-measure zero.
+	Finally, fix $x\in U_1$ and $x'\in V_1$. By \eqref{eq:paired-sums}, membership in $\mathcal P(\operatorname{End}(H))$ requires $P(x,U_1)=P(x',V_1)$. Under $\mathbb Q$, condition on all entries of the unnormalized array except its $(x,x)$ entry, so that the right-hand side is fixed. Since $x\in U_1$ and row $x$ has positive mass outside $U_1$, then the left-hand side is strictly increasing in the remaining entry, which is uniform on $(0,1)$. The event $P(x,U_1)=P(x',V_1)$ therefore has conditional probability zero.
 \end{proof}
 
-More generally, Corollary~\ref{cor:problem38} gives $\mathbb Q\bigl(\mathcal P(\operatorname{End}(H))\bigr)=0$ for every finite loopless graph $H$ with at least one edge, since every composition of endomorphisms keeps the endpoints of that edge distinct.
+More generally, Corollary~\ref{cor:problem38} below gives $\mathbb Q\bigl(\mathcal P(\operatorname{End}(H))\bigr)=0$ for every loopless graph $H$ on $S$ with at least one edge, since every composition of endomorphisms keeps the endpoints of that edge distinct.
 
 \section{Possible numbers of coalescence classes}\label{sec:numbers}
-For an irreducible transition matrix $P$ on $S=\{1,\ldots,n\}$, write $k(\mu)$ for the almost surely constant number of eventual classes under a law $\mu$ consistent with $P$. Grimmett and Holmes \cite[Theorem~3(a)]{GH2021} identify $k(\mu)$ with
-the minimum rank of a map in the semigroup generated by $\supp(\mu)$,
-as also follows from Theorem~\ref{thm:mass}. Following \cite{GH}, let
-\begin{equation}\label{eq:Kdefinition}
- K(P)=\{k(\mu):\mu\text{ is consistent with }P\}.
-\end{equation}
-Choosing the values $F(x)$ independently with $\PP(F(x)=y)=P_{xy}$ always gives a consistent law, so that $K(P) \neq \varnothing$. In this section, $\pi_P$ denotes the stationary distribution of $P$ when the matrix itself varies.
+Throughout this section, we take $S=\{1,\ldots,n\}$ and write $\pi_P$ for the stationary distribution of $P$.
 
 Theorem~\ref{thm:mass} imposes a restriction on every member of $K(P)$. If $r\in K(P)$, then $S$ admits a partition into $r$ nonempty sets, each of $\pi_P$-mass $1/r$ (see also \cite[Corollary~3.15]{CEM}).\footnote{For every $r\in K(P)$, each state lies in a block of stationary mass $1/r$, so $\max_{x\in S}\pi_P(x)\leq 1/r$. In particular, if any state has stationary mass greater than $1/2$, then $K(P)=\{1\}$. Both observations appear in Grimmett and Holmes \cite[Theorem~3.5(a) and Remark~3.7]{GH}.} In particular,
 \begin{equation}\label{eq:subsetobstruction}
@@ -693,38 +693,31 @@ so that $\mathcal P_n^+$ is an open subset of $\mathbb R^{n(n-1)}$. On any presc
 	\begin{equation}\label{eq:genericK}
 		K(P)=\{d\}.
 	\end{equation}
-	If $P$ satisfies \eqref{eq:genericK}, then under any random map law $\mu$ consistent with $P$, the eventual coalescence classes almost surely coincide with the cyclic classes of $P$. More precisely, the exceptional matrices are contained in a finite union of zero sets of nonzero polynomials in the $|E|-n$ free entries of $P$, so that \eqref{eq:genericK} holds almost surely under every law on $\mathcal P_G$ which is absolutely continuous in these coordinates. In particular, $K(P)=\{1\}$ for Lebesgue-almost every $P\in\mathcal P_n^+$.
+	If $P$ satisfies \eqref{eq:genericK}, then under every grand coupling of $P$ the eventual coalescence classes almost surely coincide with the cyclic classes of $P$. More precisely, the exceptional matrices are contained in a finite union of proper affine hyperplanes in the $|E|-n$ free coordinates of $P$, so that \eqref{eq:genericK} holds almost surely under every law on $\mathcal P_G$ which is absolutely continuous in these coordinates. In particular, $K(P)=\{1\}$ for Lebesgue-almost every $P\in\mathcal P_n^+$.
 \end{theorem}
 
 \begin{proof}
-	The case $n=1$ is immediate, so consider $n\geq2$. We first express the stationary probabilities as rational functions of the entries of $P$. Regard $\pi_P^{ T}$ as a column vector. In the system
-	\[
-	(P^{ T}-I)\pi_P^{ T}=0,
-	\hspace{2mm} \sum_{j=1}^n\pi_P(j)=1,
-	\]
-	retain the first $n-1$ equations from the first identity and add the normalization as the last equation. Let $M(P)$ be the resulting $n\times n$ coefficient matrix, whose last row consists of ones, and let $e_n$ be the last coordinate vector, so that
-	\[
-	M(P)\pi_P^{ T}=e_n.
-	\]
-	The discarded equation follows from the others, since the sum of the rows of $P^{ T}-I$ is zero. The matrix $M(P)$ is invertible, since a nonzero vector in its kernel would have coordinate sum zero and would be stationary, and adding a sufficiently small multiple thereof to the strictly positive stationary probability vector would yield a second stationary distribution, contrary to irreducibility.
-	
-	Set $D(P)=\det M(P)$, and let $N_j(P)$ be the determinant obtained by replacing column $j$ of $M(P)$ with $e_n$. Cramer's rule gives
-	\begin{equation}\label{eq:stationaryrational}
-		\pi_P(j)=\frac{N_j(P)}{D(P)},\hspace{2mm}D(P)\ne0.
+	By Grimmett and Holmes \cite[Theorem~3.13(b)]{GH}, $d=\min K(P)$ for every $P\in\mathcal P_G$. Suppose that a grand coupling $\mu$ of $P$ has minimum rank $r>d$. For every rank-$r$ image $R$ and every fiber $C$ of a rank-$r$ map, taking $t=1$ in \eqref{eq:expectation} gives
+	\begin{equation}\label{eq:affineconstraint}
+		\sum_{x\in R}P(x,C)=1.
 	\end{equation}
-	After one allowed entry of each row is eliminated, all of these determinants are polynomials in the free coordinates.
+	This is the affine condition of Shmalo \cite[Theorem~1.2]{Shmalo}, applied here to every such pair $R,C$. On a prescribed support, some of these equalities may hold identically.
 	
-	Fix a nonempty proper subset $C$ of $S$ and an integer $r$ with $d<r\leq n$. By \eqref{eq:stationaryrational}, the equality $\pi_P(C)=1/r$ is equivalent on $\mathcal P_G$ to
-	\begin{equation}\label{eq:exceptionalpolynomial}
-		Q_{C,r}(P):=r\sum_{j\in C}N_j(P)-D(P)=0.
-	\end{equation}
-	
-	This polynomial is not identically zero in the free coordinates of $\mathcal P_G$. Since $d$ is the greatest common divisor of the lengths of the simple directed cycles in $G$, some such cycle $\gamma$ has length $L$ not divisible by $r$. Form a deterministic transition matrix $P_\gamma$ by following $\gamma$ on the cycle and, at each vertex off the cycle, choosing an edge that decreases the directed distance to $\gamma$. This matrix satisfies all the prescribed zeros and row sums. Although some allowed entries of $P_\gamma$ may vanish, $Q_{C,r}$ is defined on the entire affine space determined by these constraints, so it suffices to show that $Q_{C,r}(P_\gamma)\ne0$. After $n$ steps every state lies on $\gamma$, so every vector fixed by $P_\gamma^{ T}$ is supported on $\gamma$ and is constant there. Consequently $M(P_\gamma)$ is invertible and the stationary distribution is uniform on $\gamma$. Writing $V(\gamma)$ for its vertex set, we obtain
+	We claim that $0<P(x,C)<1$ for some state $x$ and some fiber $C$ of a rank-$r$ map. Suppose otherwise. For every such fiber $C$ and every $f\in\supp\mu$, we then have
 	\[
-	Q_{C,r}(P_\gamma)=D(P_\gamma)\left(r\frac{|C\cap V(\gamma)|}{L}-1\right)\ne0.
+	P\1_C=\1_{f^{-1}(C)},
 	\]
+	since all supported maps agree on whether the image of each state belongs to $C$. If $C$ is a fiber of $h$, then $h\circ f$ has rank $r$ by minimality and hence has the same image as $h$. Thus $f^{-1}(C)$ is again a fiber of a rank-$r$ map. Iteration gives $P^t(x,C)\in\{0,1\}$ for every $x\in S$ and $t\geq1$.
 	
-	By Grimmett and Holmes \cite[Theorem~3.13(b)]{GH}, $d=\min K(P)$ for every $P\in\mathcal P_G$. If $r\in K(P)$ for some $r>d$, Theorem~\ref{thm:mass} gives a block $C$ of stationary mass $1/r$, so $Q_{C,r}(P)=0$. There are finitely many choices of $C$ and $r$, and the zero set of each of these nonzero polynomials has Lebesgue measure zero in the free coordinates. Outside their union, $K(P)=\{d\}$. Since states in different cyclic classes can never coalesce, a partition into exactly $d$ eventual classes must be the cyclic partition. Absolute continuity then yields the desired result.
+	Fix $x\in C$ and let $D$ be its cyclic class. The cyclic classes have equal stationary mass, whereas Theorem~\ref{thm:mass} gives
+	\[
+	\pi_P(C)=\frac1r<\frac1d=\pi_P(D).
+	\]
+	Hence $D\setminus C$ is nonempty. Since the restriction of $P^d$ to $D$ is irreducible and aperiodic, $P^t(x,y)>0$ for every $y\in D$ and all sufficiently large multiples $t$ of $d$. In particular, $0<P^t(x,C)<1$, a contradiction.
+	
+	Choose $x,C$ as in the claim. By irreducibility, some rank-$r$ image $R$ contains $x$, since a supported word can send a point of any rank-$r$ image to $x$. Transferring a sufficiently small amount of probability in row $x$ between an allowed successor in $C$ and one outside $C$ changes the sum in \eqref{eq:affineconstraint}. Thus this equality defines a proper affine hyperplane in the free coordinates.
+	
+	There are only finitely many choices of $R$ and $C$, so the exceptional matrices lie in a finite union of proper affine hyperplanes. Finally, states in distinct cyclic classes can never coalesce, so a partition into exactly $d$ eventual classes must be the cyclic partition.
 \end{proof}
 
 Grimmett and Holmes \cite[Remark 2.4 and Open Problem 3.8]{GH} use a particular law $\mathbb Q$ on transition matrices: The entries $q_{ij}$ are independent and uniform on $(0,1)$, and
@@ -734,9 +727,7 @@ Grimmett and Holmes \cite[Remark 2.4 and Open Problem 3.8]{GH} use a particular 
 Grimmett and Holmes \cite[Theorem~4.4 and Lemma~5.1]{GH} showed that,
 for $\mathbb Q$-almost every $P$, no consistent coupling has a
 deterministic eventual partition with strictly between $1$ and $n$ blocks.
-Theorem~\ref{thm:generic} now shows that outside a finite union of proper
-algebraic sets in $\mathcal P_n^+$, every consistent coupling has a
-single eventual class almost surely.
+Theorem~\ref{thm:generic} shows that outside a finite union of proper affine hyperplanes in the free coordinates of $\mathcal P_n^+$, every consistent coupling has a single eventual class almost surely.
 
 \begin{corollary}\label{cor:problem38}
 For the law $\mathbb Q$ in \eqref{eq:randomP},
@@ -759,14 +750,6 @@ has absolute Jacobian $t^{n-1}$. The constraints $0<q_j<1$ become $0<t<1/\max_jp
 \end{equation}
 The rows are independent, so their joint law has the product of these densities. Theorem~\ref{thm:generic} applies, and for $n=1$ the conclusion is immediate.
 \end{proof}
-
-The proof of Theorem~\ref{thm:generic} uses the stationary distribution to place the exceptional matrices in a finite union of polynomial zero sets. Shmalo \cite[Theorem~1.2]{Shmalo} gives an affine condition that can also be seen directly from Lemma~\ref{lem:transversal}. Suppose a coupling has minimum rank $r\geq2$. Let $C_1,\ldots,C_r$ be the fibers of a map of rank $r$, and let $R$ be the image of any map of rank $r$. By the lemma, $R$ meets each $C_i$ in a single point $x_i$. Every supported map $f$ sends $R$ bijectively onto another minimum-rank image, which again meets each $C_j$ exactly once. Thus for each $j$ there is exactly one $i$ for which $f(x_i)\in C_j$. Taking expectations gives
-\[
-\sum_{i=1}^r P(x_i,C_j)=1,\qquad 1\leq j\leq r.
-\]
-The rows of $(P(x_i,C_j))_{i,j=1}^r$ also sum to one because the $C_j$ partition $S$, so this matrix is doubly stochastic.
-
-On the space of strictly positive stochastic matrices, each displayed equality defines a proper affine hyperplane: transferring a small amount of mass in row $x_1$ from $C_j$ to its complement changes the sum. There are only finitely many choices of partition and representatives, so the exceptional matrices lie in a finite union of such hyperplanes. On a prescribed support, the allowed transitions may themselves force a column-sum equality. The cycle argument in Theorem~\ref{thm:generic} ensures that the polynomial used there does not vanish identically on the prescribed parameter space whenever $r$ exceeds the period.
 
 \subsection{Matrices with identical rows}
 For the matrices used in the counterexample, the equal mass partition condition is also sufficient. The following construction gives all possible numbers of classes and works for arbitrary positive real stationary weights.
@@ -797,9 +780,9 @@ and define the random map
 so that the law of $F$ is consistent with $P$. All points of $C_i$ meet at time one at the representative $Y_{\sigma(i)}$ of $C_{\sigma(i)}$, and since each successive map permutes the block labels, then points starting in distinct blocks remain in distinct blocks at every step and hence never meet. Thus the eventual partition is exactly $\{C_1,\ldots,C_r\}$ on every allowed sequence, as was to be shown.
 \end{proof}
 
-Grimmett and Holmes \cite[proof of Theorem~5.2]{GH} realize a prescribed partition using maps that are constant on each block and permute the block labels. The choice of weights in \eqref{eq:blockmap} makes these maps consistent with the prescribed matrix $P=\1\pi$. The product measure constructed by Grimmett and Holmes gives another coupling of $P$ with the same eventual partition, as the transition probability from any source block to $C_j$ is $\pi(C_j)=1/r$. Conditional on $C_j$ being the target block, the product measure assigns independent images to the states in the source block, each with distribution $\pi(\cdot\mid C_j)$, so that two trajectories starting in the same block have positive probability of meeting at time one. By \cite[Theorem~5.3]{GH}, the eventual classes are therefore $C_1,\ldots,C_r$ almost surely.
+Grimmett and Holmes \cite[proof of Theorem~5.2]{GH} realize a prescribed partition using maps that are constant on each block and permute the block labels. The choice of weights in \eqref{eq:representatives} makes these maps consistent with the prescribed matrix $P=\1\pi$. The product measure constructed by Grimmett and Holmes gives another coupling of $P$ with the same eventual partition, as the transition probability from any source block to $C_j$ is $P(x,C_j)=\pi(C_j)=1/r$ for every $x$ and $j$. In their product construction we may use the same uniform random permutation $\sigma$ of the block indices as above. Conditional on $\sigma$, the images $F(x)$ are independent over all $x\in S$, with $F(x)$ having law $\pi(\cdot\mid C_{\sigma(i)})$ for $x\in C_i$, so that two states in the same block have positive probability of meeting at time one. By \cite[Theorem~5.3]{GH}, the eventual classes are therefore $C_1,\ldots,C_r$ almost surely.
 
-There is a close antecedent in Gusev and Pribavkina \cite[Theorem 8 and its proof]{GP}: Starting from a positive integer weight vector $w$, they use the directed multigraph with $w_j$ edges from each vertex $i$ to vertex $j$, so that choosing an outgoing edge uniformly gives the identical row transition matrix $P_{ij}=w_j/\sum_k w_k$. They then construct a nonsynchronizing coloring\footnote{In this terminology, a coloring is synchronizing if some finite composition of its maps is constant. For independent draws assigning positive probability to every map of the coloring, this is equivalent to $k(\mu)=1$ by the minimum rank argument in Theorem~\ref{thm:mass}, so that the equal weight obstruction used in synchronization theory is seen to be the same stationary mass obstruction used here.} when the weights admit a partition into at least two blocks of equal sum. Theorem~\ref{thm:identical} gives a direct random map formulation for each prescribed equal mass partition, specifying its exact coalescence number and allowing arbitrary positive real weights.
+There is a close antecedent in Gusev and Pribavkina \cite[Theorem 8 and its proof]{GP}: Starting from a positive integer weight vector $w$, they use the directed multigraph with $w_j$ edges from each vertex $i$ to vertex $j$, so that choosing an outgoing edge uniformly gives the identical-row transition matrix $P_{ij}=w_j/\sum_k w_k$. They then construct a nonsynchronizing coloring\footnote{In this terminology, a coloring is synchronizing if some finite composition of its maps is constant. For independent draws assigning positive probability to every map of the coloring, this is equivalent to $k(\mu)=1$ by the minimum rank argument in Theorem~\ref{thm:mass}, so that the equal weight obstruction used in synchronization theory is seen to be the same stationary mass obstruction used here.} when the weights admit a partition into at least two blocks of equal sum. Theorem~\ref{thm:identical} gives a direct random map formulation for each prescribed equal mass partition, specifying its exact coalescence number and allowing arbitrary positive real weights.
 
 Grimmett and Holmes \cite[Example~6.2]{GH} give a coupling of the uniform matrix with three possible eventual partitions. For the identical-row matrices of Theorem~\ref{thm:identical}, can any two prescribed partitions into the same number of equal-mass blocks occur under one coupling?
 
@@ -828,7 +811,7 @@ Grimmett and Holmes \cite[Example~6.2]{GH} give a coupling of the uniform matrix
 	Finally, Theorem~\ref{thm:mass} gives mass $1/r$ to every eventual block almost surely. A nonconstant profile therefore yields two equal-mass partitions with different profiles, and the construction above realizes any such pair.
 \end{proof}
 
-For the two partitions in Figure~\ref{fig:colors}, the four intersections all have mass $1/4$. The two permutations are equally likely. One pairs $\{1,3\}$ with $\{2\}$ and the other pairs $\{4,6\}$ with $\{5\}$, so $R$ is uniform on the four edges in \eqref{eq:edges}. The uniform bijection orients that edge with equal probability in either direction. Taking $\theta=1/2$ thus recovers the sixteen maps of Theorem~\ref{thm:main}, each with probability $1/16$.
+For the two partitions in Figure~\ref{fig:colors}, the four intersections all have mass $1/4$. The two permutations are equally likely. One selects the intersections $\{1,3\}$ and $\{2\}$, while the other selects $\{4,6\}$ and $\{5\}$, so that $R$ is uniform on the four edges in \eqref{eq:edges}. The uniform bijection orients that edge with equal probability in either direction. Taking $\theta=1/2$ thus recovers the sixteen maps of Theorem~\ref{thm:main}, each with probability $1/16$.
 
 \subsection{The uniform matrix and the six-state matrix}
 Let $P_n$ be the $n\times n$ matrix whose entries are all $1/n$.
