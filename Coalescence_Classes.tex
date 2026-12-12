@@ -569,7 +569,7 @@ By Theorem~\ref{thm:mass}, almost surely there are exactly $r$ eventual blocks a
 \end{theorem}
 
 \begin{proof}
-	Fix a coupling eventual classes. By Theorem~\ref{thm:mass}, each eventual block has stationary mass $1/r$. Thus, if $\{x\}$ is a singleton block, then $\pi_x=1/r$. Conversely, if $\pi_x=1/r$, the block containing $x$ can contain no other state, since $\pi_y>0$ for every $y\in S$. Hence the singleton blocks are precisely the sets $\{x\}$ for which $\pi_x=1/r$, so that the number $q$ of nonsingleton blocks is fixed.
+	Fix a coupling with $r$ eventual classes. By Theorem~\ref{thm:mass}, each eventual block has stationary mass $1/r$. Thus, if $\{x\}$ is a singleton block, then $\pi_x=1/r$. Conversely, if $\pi_x=1/r$, the block containing $x$ can contain no other state, since $\pi_y>0$ for every $y\in S$. Hence the singleton blocks are precisely the sets $\{x\}$ for which $\pi_x=1/r$, so that the number $q$ of nonsingleton blocks is fixed.
 	
 	Subtract one from each of the $r$ block sizes and discard the zeros. The remaining $q$ positive integers sum to $n-r$. For a fixed number of parts, an integer at most three has at most one partition into positive parts. Hence the profile is almost surely constant whenever $n-r\leq 3$. When $n-r=4$, the only two distinct partitions of four with the same number of parts are $1+3$ and $2+2$. Thus, if the profile varies at equality, there are $r-2$ singleton blocks, and the other two blocks have sizes $(2,4)$ or $(3,3)$.
 	
@@ -715,7 +715,7 @@ so that $\mathcal P_n^+$ is an open subset of $\mathbb R^{n(n-1)}$. On any presc
 	\]
 	Hence $D\setminus C$ is nonempty. Since the restriction of $P^d$ to $D$ is irreducible and aperiodic, $P^t(x,y)>0$ for every $y\in D$ and all sufficiently large multiples $t$ of $d$. In particular, $0<P^t(x,C)<1$, a contradiction.
 	
-	Choose $x,C$ as in the claim. By irreducibility, some rank-$r$ image $R$ contains $x$, since a supported word can send a point of any rank-$r$ image to $x$. Transferring a sufficiently small amount of probability in row $x$ between an allowed successor in $C$ and one outside $C$ changes the sum in \eqref{eq:affineconstraint}. Thus this equality defines a proper affine hyperplane in the free coordinates.
+	Choose $x,C$ as in the claim.\ By irreducibility, some rank-$r$ image $R$ contains $x$, since a supported word can send a point of any rank-$r$ image to $x$. Transferring a sufficiently small amount of probability in row $x$ between an allowed successor in $C$ and one outside $C$ changes the sum in \eqref{eq:affineconstraint}. Thus this equality defines a proper affine hyperplane in the free coordinates.
 	
 	There are only finitely many choices of $R$ and $C$, so the exceptional matrices lie in a finite union of proper affine hyperplanes. Finally, states in distinct cyclic classes can never coalesce, so a partition into exactly $d$ eventual classes must be the cyclic partition.
 \end{proof}
