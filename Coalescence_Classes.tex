@@ -95,7 +95,7 @@
 	
 	\vspace{3mm}
 	
-	\section{The question and the result}\label{sec:intro}
+	\section{Introduction}\label{sec:intro}
 	Let $S$ be a nonempty finite set, and let $\mu$ be a probability measure on the set $S^S$ of functions from $S$ to itself. Let $F_1,F_2,\ldots$ be independent with common law $\mu$. We use ordinary function composition, with the rightmost function applied first, and set
 	\begin{equation}\label{eq:forward}
 		H_0=\operatorname{id}_S,\hspace{2mm} H_t=F_t\circ\cdots\circ F_1,\hspace{2mm} X_t^i=H_t(i).
@@ -132,7 +132,7 @@
 	\end{theorem}
 	
 	
-	Previous examples have shown that an eventual partition can be random even when its cardinality profile is fixed. For instance, in the four-state coupling of Grimmett and Holmes \cite[Example 3.10]{GH}, the two possible partitions both have profile $(2,2)$, and the two minimum rank partitions ate example of Budzban and Feinsilver \cite[Sections 3--4]{BF} likewise share the profile $(2,2,2)$. By contrast, the present construction produces different cardinality profiles under a single coupling law. Corollary~\ref{cor:encoding} shows more generally how a finite state-splitting lift can convert a nonconstant eventual partition into a nonconstant cardinality profile.
+	Previous examples have shown that an eventual partition can be random even when its cardinality profile is fixed. For instance, in the four-state coupling of Grimmett and Holmes \cite[Example 3.10]{GH}, the two possible partitions both have profile $(2,2)$, and the two minimum rank partitions in the six-state example of Budzban and Feinsilver \cite[Sections 3--4]{BF} likewise share the profile $(2,2,2)$. By contrast, the present construction produces different cardinality profiles under a single coupling law. Corollary~\ref{cor:encoding} shows more generally how a finite state-splitting lift can convert a nonconstant eventual partition into a nonconstant cardinality profile.
 	
 	In a July 2026 GitHub preprint, Kabbash \cite{Kabbash} produced a different six-state counterexample on the same pair of three-vertex paths and proved the minimality of six states by exhaustive enumeration. In contrast to that of Kabbash, the transition matrix of Theorem~\ref{thm:main} is strictly positive with identical rows, and the probabilities of the two profiles can be varied while keeping this matrix fixed (cf. Remark~\ref{rem:theta}). 
 	
@@ -506,7 +506,7 @@
 	
 	Equal-weight partitions occur in Friedman's road coloring analysis \cite[Theorem 2.1]{Friedman}. The equal-mass formula for the fibers of a map of minimum rank appears in Steinberg \cite[Theorem~10.4]{Steinberg}, Yano \cite[Theorem~5]{Yano}, and Budzban and Feinsilver \cite[Theorem~4.8]{BF}. For irreducible positive recurrent chains on countable state spaces, Chemnitz, Engel, and Olicón-Méndez \cite[Proposition~3.14]{CEM} prove that the eventual coalescence classes, which they call synchronizing classes, have equal stationary mass. We produce here a self-contained finite-state proof which passes from the fibers of minimum rank maps to the eventual classes and applies also when $P$ is periodic.
 	
-	Let $\cA=\supp\mu$ and let $\cT$ be the finite semigroup of nonempty compositions of maps from $\cA$. For $x,y\in S$ and $t\geq1$, we have $(P^t)_{xy}>0$ if and only if some word of length $t$ in $\cA$ sends $x$ to $y$. Indeed, $(P^t)_{xy}=\PP\{H_t(x)=y\}$, and by independence every word of length $t$ in $\cA$ occurs with positive probability. For $g\in\cT$, define its rank to be $|g(S)|$, and define
+	Let $\cA=\supp(\mu)$ and let $\cT$ be the finite semigroup of nonempty compositions of maps from $\cA$. For $x,y\in S$ and $t\geq1$, we have $(P^t)_{xy}>0$ if and only if some word of length $t$ in $\cA$ sends $x$ to $y$. Indeed, $(P^t)_{xy}=\PP\{H_t(x)=y\}$, and by independence every word of length $t$ in $\cA$ occurs with positive probability. For $g\in\cT$, define its rank to be $|g(S)|$, and define
 	\begin{equation}\label{eq:minrank}
 		r=\min_{g\in\cT}|g(S)|.
 	\end{equation}
@@ -615,7 +615,7 @@
 				\draw[link] (v) -- node[state] {$5$} (w);
 				\draw[link] (z) -- node[state] {$2$} (w);
 			\end{tikzpicture}
-			\caption{Circles represent the blocks of the first partition in Figure~\ref{fig:colors} and squares those of the second. The edge labeled $2$ belongs to two perfect matchings, $\{1,2\}$ and $\{2,3\}$.}
+			\caption{Circles represent the blocks of the first partition in Figure~\ref{fig:colors} and squares those of the second. The edge labeled $2$ belongs to two perfect matchings, namely $\{1,2\}$ and $\{2,3\}$.}
 			\label{fig:incidence}
 		\end{figure}
 		
@@ -774,9 +774,9 @@
 		\end{equation}
 		This is the affine condition of Shmalo \cite[Theorem~1.2]{Shmalo}, applied here to every such pair $R,C$. On a prescribed support, some of these equalities may hold identically.
 		
-		We claim that $0<P(x,C)<1$ for some state $x$ and some fiber $C$ of a rank-$r$ map. Suppose otherwise. For every such fiber $C$ and every $f\in\supp\mu$, we then have
+		We claim that $0<P(x,C)<1$ for some state $x$ and some fiber $C$ of a rank-$r$ map. Suppose otherwise. For every such fiber $C$ and every $f\in\supp(\mu)$, we then have
 		\[
-		P\1_C=\1_{f^{-1}(C)},
+		P\1_C=\1_{f^{-1}(C)}
 		\]
 		since all supported maps agree on whether the image of each state belongs to $C$. If $C$ is a fiber of $h$, then $h\circ f$ has rank $r$ by minimality and hence has the same image as $h$. Thus $f^{-1}(C)$ is again a fiber of a rank-$r$ map. Iteration gives $P^t(x,C)\in\{0,1\}$ for every $x\in S$ and $t\geq1$.
 		
@@ -904,72 +904,25 @@
 	eventual partition.
 	
 	\begin{theorem}\label{thm:partition-law}
-		Let $P$ be an irreducible transition matrix on $S$ with
-		stationary distribution $\pi$. For every grand coupling
-		$\mu$ of $P$, there exists a grand coupling $\widetilde\mu$
-		of $\1\pi$ such that $\cC_\infty$ has the same distribution
-		under $\mu$ and $\widetilde\mu$. Moreover, $\widetilde\mu$
-		may be chosen so that for every sequence of maps from
-		$\supp\widetilde\mu$, the eventual partition is already
-		the partition into fibers of $F_1$.
+		Let $P$ be an irreducible transition matrix on $S$ with stationary distribution $\pi$. For every grand coupling $\mu$ of $P$, there exists a grand coupling $\widetilde\mu$ of $\1\pi$ such that $\cC_\infty$ has the same distribution under $\mu$ and $\widetilde\mu$. Moreover, $\widetilde\mu$ may be chosen so that for every sequence of maps from $\supp(\widetilde{\mu})$, the eventual partition is already the partition into fibers of $F_1$.
 	\end{theorem}
 	
 	\begin{proof}
-		Let $r=k(\mu)$ and let $\cT$ be the semigroup generated
-		by $\supp\mu$. By Theorem~\ref{thm:mass}, $r$ is the
-		minimum rank of a map in $\cT$, and every eventual
-		partition occurring with positive probability under
-		$\mu$ is the fiber partition of a rank-$r$ map in $\cT$.
-		Thus, by Lemma~\ref{lem:transversal}, every rank-$r$
-		image is a common transversal of all such partitions.
+		Let $r=k(\mu)$ and let $\cT$ be the semigroup generated by $\supp(\mu)$. By Theorem~\ref{thm:mass}, $r$ is the minimum rank of a map in $\cT$, and every eventual partition occurring with positive probability under $\mu$ is the fiber partition of a rank-$r$ map in $\cT$. Thus, by Lemma~\ref{lem:transversal}, every rank-$r$ image is a common transversal of all such partitions.
 		
-		We first show that a rank-$r$ image $R$ may be chosen
-		at random so that
+		We first show that a rank-$r$ image $R$ may be chosen at random so that
 		\begin{equation}\label{eq:image-inclusion}
 			\PP\{y\in R\}=r\pi_y,\qquad y\in S.
 		\end{equation}
-		To this end, fix a rank-$r$ image $R_0$ and put
-		$R_t=H_t(R_0)$, where the maps $F_1,F_2,\ldots$ have
-		common law $\mu$. By Lemma~\ref{lem:transversal},
-		$H_t$ is injective on $R_0$, so that $R_t$ is again
-		a rank-$r$ image and
-		\[
-		\PP\{y\in R_t\}
-		=\sum_{x\in R_0}\PP\{H_t(x)=y\}
-		=\sum_{x\in R_0}(P^t)_{xy}
-		=r(\nu_{R_0}P^t)_y,
-		\]
-		where $\nu_{R_0}$ is the uniform probability measure
-		on $R_0$. As in the proof of Theorem~\ref{thm:mass},
-		taking Ces\`aro averages of the right-hand side gives
-		the limit $r\pi_y$. Since the set of rank-$r$ images
-		is finite, the Ces\`aro averages of the distributions
-		of $R_t$ have a convergent subsequence. Taking $R$
-		to have the limiting distribution proves
-		\eqref{eq:image-inclusion}.
+		To this end, fix a rank-$r$ image $R_0$ and put $R_t=H_t(R_0)$, where the maps $F_1,F_2,\ldots$ have common law $\mu$. By Lemma~\ref{lem:transversal}, $H_t$ is injective on $R_0$, so that $R_t$ is again a rank-$r$ image and
+		\[ \PP\{y\in R_t\} =\sum_{x\in R_0}\PP\{H_t(x)=y\} =\sum_{x\in R_0}(P^t)_{xy} =r(\nu_{R_0}P^t)_y, \]
+		where $\nu_{R_0}$ is the uniform probability measure on $R_0$. As in the proof of Theorem~\ref{thm:mass}, taking Ces\`aro averages of the right-hand side gives the limit $r\pi_y$. Since the set of rank-$r$ images is finite, the Ces\`aro averages of the distributions of $R_t$ have a convergent subsequence. Taking $R$ to have the limiting distribution proves \eqref{eq:image-inclusion}.
 		
-		Independently of $R$, choose a partition $\cC$ with
-		the distribution of $\cC_\infty$ under $\mu$. Assign
-		the $r$ blocks of $\cC$ to the $r$ elements of $R$
-		by a uniform random bijection, and send each state
-		to the element assigned to its block. For the
-		resulting random map $\widetilde F$ we have
-		\[
-		\PP\{\widetilde F(x)=y\}
-		=\frac1r\PP\{y\in R\}=\pi_y,
-		\qquad x,y\in S,
-		\]
-		so that its law $\widetilde\mu$ is consistent with
-		$\1\pi$.
+		Independently of $R$, choose a partition $\cC$ with the distribution of $\cC_\infty$ under $\mu$. Assign the $r$ blocks of $\cC$ to the $r$ elements of $R$ by a uniform random bijection, and send each state to the element assigned to its block. For the resulting random map $\widetilde F$ we have
+		\[ \PP\{\widetilde F(x)=y\} =\frac1r\PP\{y\in R\}=\pi_y, \qquad x,y\in S, \]
+		so that its law $\widetilde\mu$ is consistent with $\1\pi$.
 		
-		Every possible image of $\widetilde F$ is a
-		transversal of every possible fiber partition of
-		$\widetilde F$. Thus, on every sequence of maps
-		from $\supp\widetilde\mu$, each successive map is
-		injective on the image of its predecessor. The
-		eventual partition is therefore the partition into
-		fibers of the first map, which by construction has
-		the distribution of $\cC_\infty$ under $\mu$.
+		Every possible image of $\widetilde F$ is a transversal of every possible fiber partition of $\widetilde F$. Thus, on every sequence of maps from $\supp(\widetilde{\mu})$, each successive map is injective on the image of its predecessor. The eventual partition is therefore the partition into fibers of the first map, which by construction has the distribution of $\cC_\infty$ under $\mu$.
 	\end{proof}
 	
 	\subsection{The uniform matrix and the six-state matrix}
