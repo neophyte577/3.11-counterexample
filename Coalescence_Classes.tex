@@ -7,6 +7,7 @@
 \usepackage{booktabs,array}
 \usepackage{tikz}
 \usepackage{caption}
+\usepackage{etoolbox}
 \captionsetup[figure]{font=small}
 
 \usetikzlibrary{arrows.meta}
@@ -68,6 +69,7 @@
 		\href{mailto:pluongo1@umbc.edu}{\texttt{pluongo1@umbc.edu}}\newline\emph{MSC 2020.} Primary 60J10, secondary 20M20.} }
 \date{}
 \makeatletter
+\patchcmd{\@maketitle}{\null}{\null\vspace{-2em}}{}{}
 \newcommand{\flushfootnote}[1]{%
 	\setlength{\parindent}{0pt}%
 	\noindent\llap{\textsuperscript{\normalfont\@thefnmark}\enspace}#1}
@@ -86,7 +88,7 @@
 	\vspace{-1.5em}
 	
 	\begin{abstract}
-		We construct an i.i.d.\@ random map grand coupling of a strictly positive six-state transition matrix with identical rows for which the eventual coalescence classes have cardinalities (2,4) or (3,3), each with probability 1/2, yielding a negative answer to Open Problem 3.11 of Grimmett and Holmes, \emph{Coalescence in Markov Chains} (2026). More generally, two distinct cardinality profiles of $r$ classes on $n$ states can occur with positive probability under a single grand coupling of an irreducible chain if and only if they have the same number of entries equal to one. It follows that the least number of states admitting a nonconstant profile with $r\geq2$ eventual classes is $r+4$. Using the classical equal stationary mass theorem, we also show that Lebesgue-almost every strictly positive transition matrix admits only couplings with one eventual class, thereby answering Open Problem~3.8 affirmatively. A strictly positive transition matrix with identical rows admits a coupling with precisely $r$ eventual classes if and only if its state space admits a partition into $r$ sets of equal stationary mass.
+		We construct an i.i.d.\@ random map grand coupling of a strictly positive six-state transition matrix with identical rows for which the eventual coalescence classes have cardinalities (2,4) or (3,3), each with probability 1/2, yielding a negative answer to Open Problem 3.11 of Grimmett and Holmes, \emph{Coalescence in Markov Chains} (2026). More generally, two distinct cardinality profiles of $r$ classes on $n$ states can occur with positive probability under a single grand coupling of an irreducible chain if and only if they have the same number of entries equal to one. It follows that the least number of states on which an irreducible chain admits $r\geq2$ eventual classes of varying sizes is $r+4$. Using the classical equal stationary mass theorem, we also show that Lebesgue-almost every strictly positive transition matrix admits only couplings with one eventual class, thereby answering Open Problem~3.8 affirmatively. A strictly positive transition matrix with identical rows admits a coupling with precisely $r$ eventual classes if and only if its state space admits a partition into $r$ sets of equal stationary mass. Finally, every law of the eventual coalescence partition attainable for an irreducible chain with stationary distribution $\pi$ can be realized by a grand coupling in which every row of the transition matrix equals $\pi$ and the eventual classes are the fibers of the first map.
 		
 	\end{abstract}
 	{\small\noindent\textbf{Keywords:} Markov chains; grand couplings; coalescence; random mappings; transformation semigroups.\par}
@@ -130,7 +132,7 @@
 	\end{theorem}
 	
 	
-	Previous examples have shown that an eventual partition can be random even when its cardinality profile is fixed. For instance, in the four-state coupling of Grimmett and Holmes \cite[Example 3.10]{GH}, the two possible partitions both have profile $(2,2)$, and the two minimum rank partitions in the six-state example of Budzban and Feinsilver \cite[Sections 3--4]{BF} likewise share the profile $(2,2,2)$. By contrast, the present construction produces different cardinality profiles under a single coupling law. Corollary~\ref{cor:encoding} shows more generally how a finite state-splitting lift can convert a nonconstant eventual partition into a nonconstant cardinality profile.
+	Previous examples have shown that an eventual partition can be random even when its cardinality profile is fixed. For instance, in the four-state coupling of Grimmett and Holmes \cite[Example 3.10]{GH}, the two possible partitions both have profile $(2,2)$, and the two minimum rank partitions ate example of Budzban and Feinsilver \cite[Sections 3--4]{BF} likewise share the profile $(2,2,2)$. By contrast, the present construction produces different cardinality profiles under a single coupling law. Corollary~\ref{cor:encoding} shows more generally how a finite state-splitting lift can convert a nonconstant eventual partition into a nonconstant cardinality profile.
 	
 	In a July 2026 GitHub preprint, Kabbash \cite{Kabbash} produced a different six-state counterexample on the same pair of three-vertex paths and proved the minimality of six states by exhaustive enumeration. In contrast to that of Kabbash, the transition matrix of Theorem~\ref{thm:main} is strictly positive with identical rows, and the probabilities of the two profiles can be varied while keeping this matrix fixed (cf. Remark~\ref{rem:theta}). 
 	
@@ -186,7 +188,7 @@
 			v: &x\notin A_b.
 		\end{cases}
 	\end{equation}
-	Denote by $\mu$ the distribution of the random map $f_{B,U,V}$. Sixteen choices of $f_{b,u,v}$ give sixteen distinct maps: The two values of $b$ have different fiber partitions, and for fixed $b$, the values on the two parts recover the ordered pair $(u,v)$. Equivalently, in the notation $(f(1),\ldots,f(6))$, they have the forms
+	Denote by $\mu$ the distribution of the random map $f_{B,U,V}$, let \((B_t,U_t,V_t)_{t\geq1}\) be independent copies of \((B,U,V)\), and set \(F_t=f_{B_t,U_t,V_t}\). Sixteen choices of $f_{b,u,v}$ give sixteen distinct maps: The two values of $b$ have different fiber partitions, and for fixed $b$, the values on the two parts recover the ordered pair $(u,v)$. Equivalently, in the notation $(f(1),\ldots,f(6))$, they have the forms
 	\begin{equation}\label{eq:tupleforms}
 		f_{0,u,v}=(u,v,u,u,v,u),\hspace{2mm}
 		f_{1,u,v}=(u,v,u,v,u,v).
@@ -613,7 +615,7 @@
 				\draw[link] (v) -- node[state] {$5$} (w);
 				\draw[link] (z) -- node[state] {$2$} (w);
 			\end{tikzpicture}
-			\caption{The circles represent the blocks of the first partition in Figure~\ref{fig:colors} and the squares those of the second. The edge labeled $2$ belongs to two perfect matchings, $\{1,2\}$ and $\{2,3\}$.}
+			\caption{Circles represent the blocks of the first partition in Figure~\ref{fig:colors} and squares those of the second. The edge labeled $2$ belongs to two perfect matchings, $\{1,2\}$ and $\{2,3\}$.}
 			\label{fig:incidence}
 		\end{figure}
 		
@@ -634,7 +636,7 @@
 		Thus $P$ has identical rows and does not depend on $\theta$. Since every possible image is a transversal of both partitions, each successive map is injective on the image of its predecessor. Hence the eventual classes are the fibers of the first map, as required.
 	\end{proof}
 	
-	In the six-state example, the four perfect matchings are precisely the four pairs in \eqref{eq:edges}. The uniform random bijection orients the chosen edge of $G$ with equal probability in either direction, so that taking $\theta=1/2$ recovers the sixteen maps of Theorem~\ref{thm:main}, each with probability $1/16$.
+	The two perfect matchings consisting of horizontal edges in Figure~\ref{fig:incidence} have label sets $\{1,2\}$ and $\{2,3\}$, and those consisting of vertical edges have label sets $\{4,5\}$ and $\{5,6\}$. We thus recover the edges of the first and second paths in Figure~\ref{fig:colors}, respectively.
 	
 	\begin{corollary}[Minimum number of states for a nonconstant profile]\label{prop:minimal}
 		Let $2\leq r\leq n$. There exists an irreducible Markov chain on $n$ states admitting an i.i.d.\ random map grand coupling with exactly $r$ eventual classes almost surely and a nonconstant cardinality profile if and only if $n\geq r+4$. For every such $n$ and $r$, the transition matrix may be chosen strictly positive with identical rows.
@@ -708,7 +710,7 @@
 		
 		Conversely, suppose $P$ is aperiodic and the identities hold. Regard each triple as a path with center $c_i$ and leaves $L_i$. The construction of $F$ in the proof of Theorem~\ref{thm:paired-sums} still applies, since a side of zero row mass is never selected. The resulting law is consistent with $P$, each supported map preserves edges, and the restrictions of $F$ to the two paths are independent.
 		
-		Some transition stays within one path, say the first, since otherwise the paths would alternate at every step. Irreducibility gives a transition from the second path to the first. By independence, both transitions occur under some supported map $f$, which therefore sends both paths into the first. By irreducibility there is a word $g$ of supported maps sending a leaf of the first path to a center. Then $g(c_1)$ is a leaf whose only neighbor is that center, so $g$ sends both leaves to the same center. Thus $h=g\circ f$ maps $S$ onto an edge.
+		Some transition stays within one path, say the first, since otherwise the paths would alternate at every step, contradicting aperiodicity. Irreducibility gives a transition from the second path to the first. By independence, both transitions occur under some supported map $f$, which therefore sends both paths into the first. By irreducibility there is a word $g$ of supported maps sending a leaf of the first path to a center. Then $g(c_1)$ is a leaf whose only neighbor is that center, so $g$ sends both leaves to the same center. Thus $h=g\circ f$ maps $S$ onto an edge.
 		
 		The fibers of $h$ give a proper two-coloring. On each path $F$ either preserves the colors or interchanges them. Since the actions on the two paths are independent, almost sure agreement would force both to be deterministic. The color classes would then be closed or would alternate, contrary to irreducibility or aperiodicity, respectively. Hence some supported map $u$ interchanges the colors on exactly one path. Of the words $h$ and $h\circ u$, one identifies the two centers and the other separates them, giving profiles $(2,4)$ and $(3,3)$, respectively. Either word can occur at the start with positive probability, and the endpoints of its image edge remain adjacent thereafter.
 		
@@ -882,7 +884,93 @@
 		Finally, Theorem~\ref{thm:mass} gives mass $1/r$ to every eventual block almost surely. A nonconstant profile therefore yields two equal-mass partitions with different profiles, and the construction above realizes any such pair.
 	\end{proof}
 	
-	For the two partitions in Figure~\ref{fig:colors}, the four intersections all have mass $1/4$. The two permutations are equally likely. One selects the intersections $\{1,3\}$ and $\{2\}$, while the other selects $\{4,6\}$ and $\{5\}$, so that $R$ is uniform on the four edges in \eqref{eq:edges}. The uniform bijection orients that edge with equal probability in either direction. Taking $\theta=1/2$ thus recovers the sixteen maps of Theorem~\ref{thm:main}, each with probability $1/16$.
+	For the matrix $P$ in \eqref{eq:mainP} and the two partitions in Figure~\ref{fig:colors}, the four intersections all have mass $1/4$, so that the two permutations are equally likely. One selects the intersections $\{1,3\}$ and $\{2\}$, and the other $\{4,6\}$ and $\{5\}$. Thus $R$ is an edge of $G$.
+	
+	In fact, the uniform distribution on the edges of $G$ used in Section~\ref{sec:six} is forced by the prescribed inclusion probabilities. Each edge $e$ contains a leaf $y$ belonging to no other edge, whence
+	\[
+	\PP\{R=e\}=\PP\{y\in R\}=2\pi_y=\frac14.
+	\]
+	The uniform bijection gives either orientation of $R$ with equal probability, so that for each $0<\theta<1$ we recover the coupling of Remark~\ref{rem:theta}.
+	
+	\vspace{3mm}
+	
+	In the six-state example with which we began, the transition
+	matrix has identical rows and the eventual coalescence classes
+	are the fibers of the first map. These two features recur in
+	the constructions of Theorems~\ref{thm:profile-pairs}
+	and~\ref{thm:identical} and Proposition~\ref{prop:two-partitions}.
+	We now show that both may be imposed without altering either
+	the stationary distribution of the chain or the law of the
+	eventual partition.
+	
+	\begin{theorem}\label{thm:partition-law}
+		Let $P$ be an irreducible transition matrix on $S$ with
+		stationary distribution $\pi$. For every grand coupling
+		$\mu$ of $P$, there exists a grand coupling $\widetilde\mu$
+		of $\1\pi$ such that $\cC_\infty$ has the same distribution
+		under $\mu$ and $\widetilde\mu$. Moreover, $\widetilde\mu$
+		may be chosen so that for every sequence of maps from
+		$\supp\widetilde\mu$, the eventual partition is already
+		the partition into fibers of $F_1$.
+	\end{theorem}
+	
+	\begin{proof}
+		Let $r=k(\mu)$ and let $\cT$ be the semigroup generated
+		by $\supp\mu$. By Theorem~\ref{thm:mass}, $r$ is the
+		minimum rank of a map in $\cT$, and every eventual
+		partition occurring with positive probability under
+		$\mu$ is the fiber partition of a rank-$r$ map in $\cT$.
+		Thus, by Lemma~\ref{lem:transversal}, every rank-$r$
+		image is a common transversal of all such partitions.
+		
+		We first show that a rank-$r$ image $R$ may be chosen
+		at random so that
+		\begin{equation}\label{eq:image-inclusion}
+			\PP\{y\in R\}=r\pi_y,\qquad y\in S.
+		\end{equation}
+		To this end, fix a rank-$r$ image $R_0$ and put
+		$R_t=H_t(R_0)$, where the maps $F_1,F_2,\ldots$ have
+		common law $\mu$. By Lemma~\ref{lem:transversal},
+		$H_t$ is injective on $R_0$, so that $R_t$ is again
+		a rank-$r$ image and
+		\[
+		\PP\{y\in R_t\}
+		=\sum_{x\in R_0}\PP\{H_t(x)=y\}
+		=\sum_{x\in R_0}(P^t)_{xy}
+		=r(\nu_{R_0}P^t)_y,
+		\]
+		where $\nu_{R_0}$ is the uniform probability measure
+		on $R_0$. As in the proof of Theorem~\ref{thm:mass},
+		taking Ces\`aro averages of the right-hand side gives
+		the limit $r\pi_y$. Since the set of rank-$r$ images
+		is finite, the Ces\`aro averages of the distributions
+		of $R_t$ have a convergent subsequence. Taking $R$
+		to have the limiting distribution proves
+		\eqref{eq:image-inclusion}.
+		
+		Independently of $R$, choose a partition $\cC$ with
+		the distribution of $\cC_\infty$ under $\mu$. Assign
+		the $r$ blocks of $\cC$ to the $r$ elements of $R$
+		by a uniform random bijection, and send each state
+		to the element assigned to its block. For the
+		resulting random map $\widetilde F$ we have
+		\[
+		\PP\{\widetilde F(x)=y\}
+		=\frac1r\PP\{y\in R\}=\pi_y,
+		\qquad x,y\in S,
+		\]
+		so that its law $\widetilde\mu$ is consistent with
+		$\1\pi$.
+		
+		Every possible image of $\widetilde F$ is a
+		transversal of every possible fiber partition of
+		$\widetilde F$. Thus, on every sequence of maps
+		from $\supp\widetilde\mu$, each successive map is
+		injective on the image of its predecessor. The
+		eventual partition is therefore the partition into
+		fibers of the first map, which by construction has
+		the distribution of $\cC_\infty$ under $\mu$.
+	\end{proof}
 	
 	\subsection{The uniform matrix and the six-state matrix}
 	Let $P_n$ be the $n\times n$ matrix whose entries are all $1/n$.
