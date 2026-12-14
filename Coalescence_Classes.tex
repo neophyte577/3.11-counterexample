@@ -126,7 +126,7 @@
 			\PP\{\prof(\cC_\infty)=(2,4)\}
 			=\PP\{\prof(\cC_\infty)=(3,3)\}=\frac12.
 		\end{equation}
-		For every sequence of maps from this support, the eventual partition is already the partition into fibers of $F_1$. In particular, there are exactly two classes on every such sequence. The matrix $P$ is strictly positive and satisfied $P^2 = P$.
+		For every sequence of maps from this support, the eventual partition is already the partition into fibers of $F_1$. In particular, there are exactly two classes on every such sequence. The matrix $P$ is strictly positive and satisfies $P^2 = P$.
 		
 		For every irreducible Markov chain on at most five states and every consistent i.i.d.\ random map grand coupling, the eventual cardinality profile is almost surely constant. Thus six is the least number of states on which an irreducible chain can admit a nonconstant cardinality profile.
 	\end{theorem}
@@ -178,6 +178,8 @@
 		\caption{The two proper two-colorings of $G$ up to global color reversal. Orchid vertices form $A_b$, and sea foam green vertices form $S\setminus A_b$. Reversing the colors on the second component changes the profile from $(2,4)$ to $(3,3)$ while every edge joins differently colored vertices.}\label{fig:colors}
 	\end{figure}
 	
+	\newpage
+	
 	Let $\vec E=\{(u,v):\{u,v\}\in E\}$ denote the set of oriented edges of $G$. Choose $B$ uniformly from $\{0,1\}$ and, independently, $(U,V)$ uniformly from the eight elements of $\vec E$. Define
 	\begin{equation}\label{eq:map}
 		f_{b,u,v}(x)=
@@ -186,7 +188,7 @@
 			v: &x\notin A_b.
 		\end{cases}
 	\end{equation}
-	Denote by $\mu$ the distribution of the random map $f_{B,U,V}$, let \((B_t,U_t,V_t)_{t\geq1}\) be independent copies of \((B,U,V)\), and set \(F_t=f_{B_t,U_t,V_t}\). Sixteen choices of $f_{b,u,v}$ give sixteen distinct maps: The two values of $b$ have different fiber partitions, and for fixed $b$, the values on the two parts recover the ordered pair $(u,v)$. Equivalently, in the notation $(f(1),\ldots,f(6))$, they have the forms
+	Denote by $\mu$ the distribution of the random map $f_{B,U,V}$, let \((B_t,U_t,V_t)_{t\geq1}\) be independent copies of \((B,U,V)\), and set \(F_t=f_{B_t,U_t,V_t}\). The sixteen choices of $(b,u,v)$ give sixteen distinct maps: The two values of $b$ have different fiber partitions, and for fixed $b$, the values on the two parts recover the ordered pair $(u,v)$. Equivalently, in the notation $(f(1),\ldots,f(6))$, they have the forms
 	\begin{equation}\label{eq:tupleforms}
 		f_{0,u,v}=(u,v,u,u,v,u),\hspace{2mm}
 		f_{1,u,v}=(u,v,u,v,u,v).
@@ -203,6 +205,8 @@
 	\PP(F_t(x)=j\mid B_t=b)=\pi_j,
 	\]
 	so that averaging over $b$ proves \eqref{eq:mainP}. In particular, $P$ is strictly positive with $P^2=P$. Thus, despite the dependence between coordinates induced by the common random maps, for each fixed $i\in S$ the sequence $(X_t^i)_{t\geq 1}$ is i.i.d.\@ with common law $\pi$.
+	
+	\newpage
 	
 	\subsection{The pathwise argument}
 	
@@ -316,7 +320,6 @@
 		\sum_{j\in A}\deg_G(j)=m,
 		\hspace{2mm} \pi(A)=\frac{m}{2m}=\frac12.
 		\]
-		
 	\end{proof}
 	
 	Note that the auxiliary graph may be disconnected even though $P$ is strictly positive, since the maps may send a color class to an endpoint in any connected component.
