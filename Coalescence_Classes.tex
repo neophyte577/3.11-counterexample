@@ -126,7 +126,7 @@
 			\PP\{\prof(\cC_\infty)=(2,4)\}
 			=\PP\{\prof(\cC_\infty)=(3,3)\}=\frac12.
 		\end{equation}
-		For every sequence of maps from this support, the eventual partition is already the partition into fibers of $F_1$. In particular, there are exactly two classes on every such sequence. The matrix $P$ is strictly positive, irreducible, and aperiodic with $P^2=P$. 
+		For every sequence of maps from this support, the eventual partition is already the partition into fibers of $F_1$. In particular, there are exactly two classes on every such sequence. The matrix $P$ is strictly positive and satisfied $P^2 = P$.
 		
 		For every irreducible Markov chain on at most five states and every consistent i.i.d.\ random map grand coupling, the eventual cardinality profile is almost surely constant. Thus six is the least number of states on which an irreducible chain can admit a nonconstant cardinality profile.
 	\end{theorem}
@@ -142,12 +142,9 @@
 	
 	 We also characterize the strictly positive transition matrices admitting two classes of varying sizes. On six states, an irreducible transition matrix admits a nonconstant cardinality profile precisely when it is aperiodic and its entries satisfy the identities of Corollary~\ref{cor:six-matrix} for some division of the states into two triples.
 	
-	In a \href{https://github.com/neophyte577/3.11-counterexample/blob/5d91cb189a5b7b161013e7e5f61546868b314de1/grimmett-3.11.pdf}{preliminary version of this paper} dated 26 September 2026, we used the equal stationary mass theorem to give an affirmative answer to Open Problem~3.8 of Grimmett and Holmes \cite{GH}, reproduced here as Corollary~\ref{cor:problem38}. Shmalo \cite[Theorems~1.1 and~1.2]{Shmalo} subsequently gave a different proof by showing that the exceptional matrices lie in a finite union of proper affine hyperplanes. In Theorem~\ref{thm:generic}, we combine the equal stationary mass theorem with this affine condition to extend the hyperplane conclusion to arbitrary strongly connected supports. For Lebesgue-almost every transition matrix $P$ with a prescribed strongly connected support, the eventual partition under any grand coupling of $P$ almost surely coincides with the partition into cyclic classes.
+	The transition matrix of Theorem~\ref{thm:main} is exceptional even in admitting a grand coupling with more than one eventual class. For Lebesgue-almost every strictly positive transition matrix, every grand coupling has a single eventual class almost surely. In a \href{https://github.com/neophyte577/3.11-counterexample/blob/5d91cb189a5b7b161013e7e5f61546868b314de1/grimmett-3.11.pdf}{preliminary version of this paper} dated 26 September 2026, we used the equal stationary mass theorem to establish the corresponding assertion for the random matrix law of Grimmett and Holmes \cite{GH}, thereby answering their Open Problem~3.8 affirmatively (Corollary~\ref{cor:problem38} below). Shmalo \cite[Theorems~1.1 and~1.2]{Shmalo} subsequently gave a different proof by showing that the exceptional matrices lie in a finite union of proper affine hyperplanes. In Theorem~\ref{thm:generic}, we combine this affine condition with the equal stationary mass theorem to extend the hyperplane conclusion to arbitrary strongly connected supports. For every transition matrix $P$ outside the resulting hyperplanes, the eventual partition under any grand coupling of $P$ almost surely coincides with the partition into cyclic classes.
 	
 	Theorem~\ref{thm:identical} determines the possible class counts for every strictly positive matrix with identical rows. In particular, the uniform transition matrix on $n$ states admits a consistent coupling with exactly $r$ eventual classes if and only if $r$ divides $n$. Grimmett and Holmes \cite[Section~6]{GH} established this characterization for $n\leq 4$ and left the $n>4$ case open. Theorem~\ref{thm:partition-law} accounts for the recurring role of matrices with identical rows throughout the paper by showing that every law of the eventual partition attainable for an irreducible transition matrix $P$ is also attainable for $\1\pi$, where $\pi$ is the stationary distribution of $P$.
-	
-	Sections~\ref{sec:six} and~\ref{sec:splitting} give the graph-theoretic and state-splitting constructions, respectively. Section~\ref{sec:mass} characterizes the pairs of cardinality profiles which can occur under a single grand coupling and deduces the sharp lower bound on the number of states. Section~\ref{sec:twoclasses} treats the two-class problem for a prescribed transition matrix and, in Corollary~\ref{cor:endomorphism-matrices}, answers Questions~7.1 and~7.4 of \cite{GH} for the endomorphisms of a disjoint union of complete bipartite graphs. Finally, Section~\ref{sec:numbers} treats the set of attainable coalescence numbers for a given finite Markov chain.
-	 
 	
 	\section{The six-state construction}\label{sec:six}
 	Consider the simple undirected graph $G$ with vertex set $S$ and edge set
@@ -439,20 +436,7 @@
 	\end{equation}
 	Note that $P_0$ is irreducible, aperiodic, and doubly stochastic. Each map has image either $\{1,2\}$ or $\{3,4\}$, and every map separates both of these pairs. Thus the first map fixes the eventual partition, and the two possibilities in \eqref{eq:GHparts} each have probability $1/2$. In fact, since $P_0$ is doubly stochastic and hence has uniform stationary distribution, it follows from Corollary~\ref{cor:uniform} below that no grand coupling of $P_0$ can have a nonconstant cardinality profile.
 	
-	Now choose multiplicities
-	\begin{equation}\label{eq:multiplicities}
-		(m_1,m_2,m_3,m_4)=(2,1,2,1)
-	\end{equation}
-	with uniform section choices in each fiber. There are six lifted states with block sums
-	\[
-	\begin{array}{c|c|c}
-		\text{base partition}&\text{lifted block sizes}&\text{lifted profile}\\ \hline
-		\cD_0&(m_1+m_3,\ m_2+m_4)=(4,2)&(2,4)\\
-		\cD_1&(m_1+m_4,\ m_2+m_3)=(3,3)&(3,3).
-	\end{array}
-	\]
-	
-	\noindent The two lifted partitions are illustrated in Figure~\ref{fig:state-splitting}. Finally, note that every state-splitting lift of \(P_0\) inherits its zero transitions by \eqref{eq:liftP}, so obtaining the same profile law with a strictly positive transition matrix as in Theorem~\ref{thm:main} requires a different construction.
+	Now choose multiplicities $(m_1,m_2,m_3,m_4)=(2,1,2,1)$ with uniform section choices in each fiber. By Proposition~\ref{prop:split}, the six lifted states form blocks of sizes $m_1+m_3=4$ and $m_2+m_4=2$ when the base partition is $\cD_0$, and two blocks of size $m_1+m_4=m_2+m_3=3$ when it is $\cD_1$, as illustrated in Figure~\ref{fig:state-splitting}. Finally, note that every state-splitting lift of \(P_0\) inherits its zero transitions by \eqref{eq:liftP}, so obtaining the same profile law with a strictly positive transition matrix as in Theorem~\ref{thm:main} requires a different construction.
 	
 	
 	\begin{figure}[!htbp]
@@ -569,7 +553,6 @@
 	
 	\begin{proof}
 		By Theorem~\ref{thm:mass}, almost surely there are exactly $r$ eventual blocks and each such block $C$ satisfies $|C|/n=\pi(C)=1/r$. Thus every block has cardinality $|C| = n/r \in \mathbb{N}$, so that $r$ divides $n$.
-		
 	\end{proof}
 	
 	In Theorem~\ref{thm:main} the profiles $(2,4)$ and $(3,3)$ occur under the same grand coupling. We now determine which pairs of profiles can occur in this way.
@@ -729,7 +712,12 @@
 		
 		Conversely, suppose \eqref{eq:paired-sums} holds. The construction in the proof of Theorem~\ref{thm:paired-sums} assigns the two sides of each component to opposite sides of a single target component. Each state $z$ is assigned to a side $D$ with probability $P(z,D)$, and its image is then drawn from its row of $P$ conditional on $D$. A side of zero row mass is never assigned to $z$, so the construction applies also when $P$ has zero entries. The resulting map preserves every edge and has the prescribed transition probabilities.
 		
-		Finally, fix $x\in U_1$ and $x'\in V_1$. By \eqref{eq:paired-sums}, membership in $\mathcal P(\operatorname{End}(H))$ requires $P(x,U_1)=P(x',V_1)$. Under $\mathbb Q$, condition on all entries of the unnormalized array except its $(x,x)$ entry, so that the right-hand side is fixed. Since $x\in U_1$ and row $x$ has positive mass outside $U_1$, then the left-hand side is strictly increasing in the remaining entry, which is uniform on $(0,1)$. The event $P(x,U_1)=P(x',V_1)$ therefore has conditional probability zero.
+		Finally, fix $x\in U_1$ and $x'\in V_1$, and put $C=\bigcup_{j=1}^m U_j$. Summing the first identity in \eqref{eq:paired-sums} over $j$ gives
+		\begin{equation}\label{eq:paired-affine}
+			P(x,C)+P(x',C)=1,
+		\end{equation}
+		an affine constraint which we shall encounter in greater generality in the proof of Theorem~\ref{thm:generic}. Under $\mathbb Q$, condition on all entries of the unnormalized array except its $(x,x)$ entry. Since $x\in C$
+		and row $x$ has positive mass outside $C$, the left-hand side is strictly increasing in the remaining entry, which is uniform on $(0,1)$, so that \eqref{eq:paired-affine} has conditional probability zero under $\mathbb Q$.
 	\end{proof}
 	
 	More generally, Corollary~\ref{cor:problem38} below gives $\mathbb Q\bigl(\mathcal P(\operatorname{End}(H))\bigr)=0$ for every loopless graph $H$ on $S$ with at least one edge, since every composition of endomorphisms keeps the endpoints of that edge distinct.
@@ -750,7 +738,7 @@
 	so that $\mathcal P_n^+$ is an open subset of $\mathbb R^{n(n-1)}$. On any prescribed support, we likewise retain all but one allowed entry in each row. Lebesgue measure and absolute continuity below refer to the resulting coordinates.
 	
 	\begin{theorem}\label{thm:generic}
-		Let $G=(S,E)$ be a strongly connected directed graph of period $d$, with loops allowed, and let $\mathcal P_G$ be the set of stochastic matrices $P$ with $P_{ij}>0$ precisely when $(i,j)\in E$. For Lebesgue-almost every $P\in\mathcal P_G$,
+		Let $E\subseteq S\times S$ be such that the directed graph $G=(S,E)$ is strongly connected and has period $d$. Let $\mathcal P_G$ denote the set of stochastic matrices $P$ with $P_{ij}>0$ precisely when $(i,j)\in E$. For Lebesgue-almost every $P\in\mathcal P_G$,
 		\begin{equation}\label{eq:genericK}
 			K(P)=\{d\}.
 		\end{equation}
@@ -934,7 +922,7 @@
 	equal mass theorem and resolves the question posed at the beginning of
 	\cite[Section~6]{GH}.
 	
-	Keeping the six-state transition matrix $P$ of \eqref{eq:mainP} fixed and varying the coupling gives
+	We return finally to the six-state chain of Theorem~\ref{thm:main}, whose transition matrix $P$ in \eqref{eq:mainP} satisfies
 	\begin{equation}\label{eq:sixK}
 		K(P)=\{1,2,4\}.
 	\end{equation}
@@ -945,7 +933,7 @@
 	Each block has stationary mass $1/4$, so Theorem~\ref{thm:identical} gives a coupling of $P$ with precisely these eventual classes.
 	
 	
-	In fact, if $k(\mu)=4$, then the profile is almost surely $(1,1,2,2)$, since states $2$ and $5$ each have stationary mass $1/4$ and hence form singleton classes by Theorem~\ref{thm:mass}. Thus, of the three values in \eqref{eq:sixK}, only $k(\mu)=2$ is compatible with a nonconstant cardinality profile.
+	In fact, if $k(\mu)=4$, then the profile is almost surely $(1,1,2,2)$, since states $2$ and $5$ each have stationary mass $1/4$ and hence form singleton classes by Theorem~\ref{thm:mass}. Thus, of the three values in \eqref{eq:sixK}, only $k(\mu)=2$ is compatible with a nonconstant cardinality profile. In this case each class has stationary mass $1/2$, so neither can be a singleton. The two profiles of Theorem~\ref{thm:main} therefore exhaust the possibilities, and every probability distribution thereon can be realized simply by varying the parameter $\theta$ of Remark~\ref{rem:theta}.
 	
 	
 	
