@@ -116,7 +116,7 @@
 	Grimmett and Holmes \cite[Open Problem 3.11]{GH} ask whether the profile $\prof(\cC_\infty)$ must be deterministic under a fixed law $\mu$. Although the number of eventual classes is almost surely constant, as follows from their elementary minimum rank argument \cite[Theorem~3(a)]{GH2021} recalled in Section~\ref{sec:mass}, the following construction shows that their sizes need not be.
 	
 	\begin{theorem}\label{thm:main}
-		There exists a probability measure $\mu$ supported on sixteen maps of $\{1,2,3,4,5,6\}$, each of probability $1/16$, consistent with
+		There exists a probability measure $\mu$ supported on sixteen maps of $S=\{1,2,3,4,5,6\}$, each of probability $1/16$, consistent with
 		\begin{equation}\label{eq:mainP}
 			P=\1\pi,\hspace{3mm}
 			\pi=\frac18(1,2,1,1,2,1),
@@ -128,7 +128,7 @@
 		\end{equation}
 		For every sequence of maps from this support, the eventual partition is already the partition into fibers of $F_1$. In particular, there are exactly two classes on every such sequence. The matrix $P$ is strictly positive, irreducible, and aperiodic with $P^2=P$. 
 		
-		For every irreducible Markov chain on at most five states and every consistent i.i.d.\ random map grand coupling, the eventual cardinality profile is almost surely constant, so that a state space $S$ admitting a nonconstant profile must satisfy $|S|\ge6$.
+		For every irreducible Markov chain on at most five states and every consistent i.i.d.\ random map grand coupling, the eventual cardinality profile is almost surely constant. Thus six is the least number of states on which an irreducible chain can admit a nonconstant cardinality profile.
 	\end{theorem}
 	
 	
@@ -205,12 +205,7 @@
 	\[
 	\PP(F_t(x)=j\mid B_t=b)=\pi_j,
 	\]
-	so that averaging over $b$ proves \eqref{eq:mainP}. In particular, each transition has positive probability and every state has a positive self-transition. Furthermore,
-	\[
-	\pi P=(\pi\1)\pi=\pi,\hspace{2mm}
-	P^2=\1(\pi\1)\pi=\1\pi=P.
-	\]
-	Thus, despite the dependence between coordinates induced by the common random maps, for each fixed $i\in S$ the sequence $(X_t^i)_{t\geq 1}$ is i.i.d.\@ with common law $\pi$.
+	so that averaging over $b$ proves \eqref{eq:mainP}. In particular, $P$ is strictly positive with $P^2=P$. Thus, despite the dependence between coordinates induced by the common random maps, for each fixed $i\in S$ the sequence $(X_t^i)_{t\geq 1}$ is i.i.d.\@ with common law $\pi$.
 	
 	\subsection{The pathwise argument}
 	
@@ -223,7 +218,7 @@
 		\[
 		\{f_{b,u,v}(x),f_{b,u,v}(y)\}=\{u,v\}\in E.
 		\]
-		Since the graph has no loops, then $u\ne v$.
+		Since $G$ has no loops, then $u\ne v$.
 	\end{proof}
 	
 	\begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -305,7 +300,7 @@
 	\vspace{3mm}
 	
 	\begin{remark}[The profile law can vary while $P$ stays fixed]\label{rem:theta}
-		To see how a single particularly simple transition matrix can support markedly different joint stochastic behavior, replace the uniform choice of $B$ by $\PP(B=0)=\theta$ with $\theta \in [0,1]$, retaining the independent uniform choice of oriented edge. Equation~\eqref{eq:endpoint} then gives the same matrix $P$, whereas the probabilities of the profiles $(2,4)$ and $(3,3)$ are now given by $\theta$ and $1-\theta$. Choosing the constant map $x\mapsto J$ with $J\sim\pi$ also yields the same $P$.
+		Replace the uniform choice of $B$ by $\PP(B=0)=\theta$ with $\theta \in [0,1]$, retaining the independent uniform choice of oriented edge. Equation~\eqref{eq:endpoint} then gives the same matrix $P$, whereas the probabilities of the profiles $(2,4)$ and $(3,3)$ are now given by $\theta$ and $1-\theta$. Choosing the constant map $x\mapsto J$ with $J\sim\pi$ also yields the same $P$.
 	\end{remark}
 	
 	\subsection{A general construction from bipartite graphs}\label{sec:graphs}
@@ -376,7 +371,7 @@
 		\widetilde F_t=s_t\circ F_t\circ q.
 	\end{equation}
 	
-	\begin{proposition}[State splitting]\label{prop:split}
+	\begin{proposition}\label{prop:split}
 		The maps $\widetilde F_1,\widetilde F_2,\ldots$ are independent and identically distributed, and the Markov chain they induce on $T$ has transition matrix $\widetilde P$ and stationary distribution $\widetilde\pi$ given by
 		\begin{equation}\label{eq:liftP}
 			\widetilde P_{yz}=P_{q(y),q(z)}\eta_{q(z)}(z),\hspace{2mm}
@@ -451,7 +446,7 @@
 	with uniform section choices in each fiber. There are six lifted states with block sums
 	\[
 	\begin{array}{c|c|c}
-		\text{base partition}&\text{lifted block sizes}&\text{sorted profile}\\ \hline
+		\text{base partition}&\text{lifted block sizes}&\text{lifted profile}\\ \hline
 		\cD_0&(m_1+m_3,\ m_2+m_4)=(4,2)&(2,4)\\
 		\cD_1&(m_1+m_4,\ m_2+m_3)=(3,3)&(3,3).
 	\end{array}
@@ -490,7 +485,7 @@
 						\node[\tone\space state] (only\s) at (\x,.06) {$\s$};
 						\draw[\tone\space branch] (parent\s.south) -- (only\s.north);
 					}
-					\node at (2.45,-.82) {Lifted profile $\profile$};
+					\node at (2.45,-.82) {lifted profile $\profile$};
 				\end{scope}
 			}
 		\end{tikzpicture}
@@ -513,7 +508,7 @@
 	\end{equation}
 	A \emph{fiber} of $h$ is a nonempty set $h^{-1}\{z\}$, with $z\in h(S)$. A subset is a \emph{transversal} of a partition if it contains exactly one point from every block.
 	
-	\begin{lemma}[Transversals of minimum rank fibers]\label{lem:transversal}
+	\begin{lemma}\label{lem:transversal}
 		If $g,h\in\cT$ both have rank $r$, then $g(S)$ is a transversal of the fiber partition of $h$. Moreover, every $f\in\cT$ acts injectively on $g(S)$.
 	\end{lemma}
 	\begin{proof}
@@ -639,7 +634,7 @@
 	
 	The two perfect matchings consisting of horizontal edges in Figure~\ref{fig:incidence} have label sets $\{1,2\}$ and $\{2,3\}$, and those consisting of vertical edges have label sets $\{4,5\}$ and $\{5,6\}$. We thus recover the edges of the first and second paths in Figure~\ref{fig:colors}, respectively.
 	
-	\begin{corollary}[Minimum number of states for a nonconstant profile]\label{prop:minimal}
+	\begin{corollary}\label{prop:minimal}
 		Let $2\leq r\leq n$. There exists an irreducible Markov chain on $n$ states admitting an i.i.d.\ random map grand coupling with exactly $r$ eventual classes almost surely and a nonconstant cardinality profile if and only if $n\geq r+4$. For every such $n$ and $r$, the transition matrix may be chosen strictly positive with identical rows.
 	\end{corollary}
 	
@@ -711,9 +706,9 @@
 		
 		Conversely, suppose $P$ is aperiodic and the identities hold. Regard each triple as a path with center $c_i$ and leaves $L_i$. The construction of $F$ in the proof of Theorem~\ref{thm:paired-sums} still applies, since a side of zero row mass is never selected. The resulting law is consistent with $P$, each supported map preserves edges, and the restrictions of $F$ to the two paths are independent.
 		
-		Some transition stays within one path, say the first, since otherwise the paths would alternate at every step, contradicting aperiodicity. Irreducibility gives a transition from the second path to the first. By independence, both transitions occur under some supported map $f$, which therefore sends both paths into the first. By irreducibility there is a word $g$ of supported maps sending a leaf of the first path to a center. Then $g(c_1)$ is a leaf whose only neighbor is that center, so $g$ sends both leaves to the same center. Thus $h=g\circ f$ maps $S$ onto an edge.
+		Aperiodicity gives a transition within one path, say the first, and irreducibility a transition from the second to the first. By independence some supported map realizes both and thus sends $S$ into the first path. By irreducibility we may follow it by a word sending $c_1$ to a leaf and hence both vertices of $L_1$ to its unique neighbor. The composite has rank two, which is minimal since edges are preserved.
 		
-		The fibers of $h$ give a proper two-coloring. On each path $F$ either preserves the colors or interchanges them. Since the actions on the two paths are independent, almost sure agreement would force both to be deterministic. The color classes would then be closed or would alternate, contrary to irreducibility or aperiodicity, respectively. Hence some supported map $u$ interchanges the colors on exactly one path. Of the words $h$ and $h\circ u$, one identifies the two centers and the other separates them, giving profiles $(2,4)$ and $(3,3)$, respectively. Either word can occur at the start with positive probability, and the endpoints of its image edge remain adjacent thereafter.
+		By Theorem~\ref{thm:mass} the eventual partition is almost surely one of the two proper bipartitions in Figure~\ref{fig:colors}. Their profiles differ, so a constant profile would force a deterministic partition. By Grimmett and Holmes \cite[Theorem~4.4]{GH}, $F$ would then induce a permutation of the two classes. Each of $F(c_1)$ and $F(c_2)$ determines this permutation, which by independence must be almost surely constant. The two classes would then be closed or would alternate, contrary to irreducibility or aperiodicity, respectively.
 		
 		When $P=\1\pi$, irreducibility gives $\pi_y>0$ for every $y$, so $P$ is aperiodic and the two identities both reduce to $\pi_{c_j}=\sum_{y\in L_j}\pi_y$ for each $j$.
 	\end{proof}
@@ -745,13 +740,7 @@
 	
 	Throughout this section, we take $S=\{1,\ldots,n\}$ and write $\pi_P$ for the stationary distribution of $P$.
 	
-	Theorem~\ref{thm:mass} imposes a restriction on every member of $K(P)$. If $r\in K(P)$, then $S$ admits a partition into $r$ nonempty sets, each of $\pi_P$-mass $1/r$ (see also \cite[Corollary~3.15]{CEM}).\footnote{For every $r\in K(P)$, each state lies in a block of stationary mass $1/r$, so $\max_{x\in S}\pi_P(x)\leq 1/r$. In particular, if any state has stationary mass greater than $1/2$, then $K(P)=\{1\}$. Both observations appear in Grimmett and Holmes \cite[Theorem~3.5(a) and Remark~3.7]{GH}.} In particular,
-	\begin{equation}\label{eq:subsetobstruction}
-		K(P)\ne\{1\}\quad\Longrightarrow\quad
-		\pi_P(C)=\frac1r
-		\text{ for some }\varnothing\ne C\subsetneq S,\quad 2\leq r\leq n.
-	\end{equation}
-	We next use this mass constraint to determine $K(P)$ for almost every transition matrix on each fixed strongly connected support.
+	Theorem~\ref{thm:mass} imposes a restriction on every member of $K(P)$. If $r\in K(P)$, then $S$ admits a partition into $r$ nonempty sets, each of $\pi_P$-mass $1/r$ (see also \cite[Corollary~3.15]{CEM}).\footnote{For every $r\in K(P)$, each state lies in a block of stationary mass $1/r$, so $\max_{x\in S}\pi_P(x)\leq 1/r$. In particular, if any state has stationary mass greater than $1/2$, then $K(P)=\{1\}$. Both observations appear in Grimmett and Holmes \cite[Theorem~3.5(a) and Remark~3.7]{GH}.} We next use this mass constraint to determine $K(P)$ for almost every transition matrix on each fixed strongly connected support.
 	
 	\subsection{Coalescence for almost every transition matrix}
 	Let $\mathcal P_n^+$ be the set of strictly positive $n\times n$ stochastic matrices. For $n\geq2$, we give this set coordinates by retaining the first $n-1$ entries of each row and setting
@@ -904,7 +893,7 @@
 	the stationary distribution of the chain or the law of the
 	eventual partition.
 	
-	\begin{theorem}\label{thm:partition-law}
+	\begin{theorem}[Reduction to identical rows]\label{thm:partition-law}
 		Let $P$ be an irreducible transition matrix on $S$ with stationary distribution $\pi$. For every grand coupling $\mu$ of $P$, there exists a grand coupling $\widetilde\mu$ of $\1\pi$ such that $\cC_\infty$ has the same distribution under $\mu$ and $\widetilde\mu$. Moreover, $\widetilde\mu$ may be chosen so that for every sequence of maps from $\supp(\widetilde{\mu})$, the eventual partition is already the partition into fibers of $F_1$.
 	\end{theorem}
 	
@@ -919,7 +908,7 @@
 		\[ \PP\{y\in R_t\} =\sum_{x\in R_0}\PP\{H_t(x)=y\} =\sum_{x\in R_0}(P^t)_{xy} =r(\nu_{R_0}P^t)_y, \]
 		where $\nu_{R_0}$ is the uniform probability measure on $R_0$. As in the proof of Theorem~\ref{thm:mass}, taking Ces\`aro averages of the right-hand side gives the limit $r\pi_y$. Since the set of rank-$r$ images is finite, the Ces\`aro averages of the distributions of $R_t$ have a convergent subsequence. Taking $R$ to have the limiting distribution proves \eqref{eq:image-inclusion}.
 		
-		Independently of $R$, choose a partition $\cC$ with the distribution of $\cC_\infty$ under $\mu$. Assign the $r$ blocks of $\cC$ to the $r$ elements of $R$ by a uniform random bijection, and send each state to the element assigned to its block. For the resulting random map $\widetilde F$ we have
+		Independently of $R$, choose a partition $\cC$ with the distribution of $\cC_\infty$ under $\mu$. Assign the $r$ blocks of $\cC$ to the $r$ elements of $R$ by a uniform random bijection, and send each state to the element assigned to its respective block. For the resulting random map $\widetilde F$ we have
 		\[ \PP\{\widetilde F(x)=y\} =\frac1r\PP\{y\in R\}=\pi_y, \qquad x,y\in S, \]
 		so that its law $\widetilde\mu$ is consistent with $\1\pi$.
 		
@@ -936,7 +925,7 @@
 		\end{equation}
 	\end{corollary}
 	\begin{proof}
-		The stationary distribution is uniform. If $r\in K(P_n)$, Corollary~\ref{cor:uniform} gives $|C|=n/r$ for every eventual block, so $r$ divides $n$. Conversely, if $r$ divides $n$, partition $S$ into $r$ sets of cardinality $n/r$, each with stationary mass $1/r$. Theorem~\ref{thm:identical} then supplies a consistent law with exactly $r$ eventual classes.
+		Since the stationary distribution is uniform, every member of $K(P_n)$ divides $n$ by Corollary~\ref{cor:uniform}. Conversely, if $r$ divides $n$, partition $S$ into $r$ sets of cardinality $n/r$, each with stationary mass $1/r$. Theorem~\ref{thm:identical} then supplies a consistent law with exactly $r$ eventual classes.
 	\end{proof}
 	
 	Grimmett and Holmes showed that every divisor of $n$ belongs to $K(P_n)$
