@@ -20,8 +20,8 @@
 \definecolor{ghSlate}{HTML}{596675}
 
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
 
 \titleformat{\section}
 {\normalfont\large\bfseries}
@@ -93,7 +93,6 @@
 	\end{abstract}
 	{\small\noindent\textbf{Keywords:} Markov chains; grand couplings; coalescence; random mappings; transformation semigroups.\par}
 	
-	\vspace{3mm}
 	
 	\section{Introduction}\label{sec:intro}
 	Let $S$ be a nonempty finite set, and let $\mu$ be a probability measure on the set $S^S$ of functions from $S$ to itself. Let $F_1,F_2,\ldots$ be independent with common law $\mu$. We use ordinary function composition, with the rightmost function applied first, and set
@@ -140,7 +139,7 @@
 	
 	Conversely, given two distinct profiles of $r$ classes on $n$ states having the same number of entries equal to one, we show in Theorem~\ref{thm:profile-pairs} that one may choose a strictly positive transition matrix with identical rows and, keeping this matrix fixed, obtain the two profiles with any prescribed probabilities $\theta$ and $1-\theta$, $0<\theta<1$, by varying the grand coupling. It follows that the least number of states admitting $r\geq2$ eventual classes of varying sizes is $r+4$ (Corollary~\ref{prop:minimal}). Minimizing $r+4$ over $r\geq2$ then gives the six-state lower bound, thereby supplying the structural proof sought in \cite[Section~7.5]{Kabbash}.
 	
-	 We also characterize the strictly positive transition matrices admitting two classes of varying sizes. On six states, an irreducible transition matrix admits a nonconstant cardinality profile precisely when it is aperiodic and its entries satisfy the identities of Corollary~\ref{cor:six-matrix} for some division of the states into two triples.
+	 At the minimum of six states, the bound $n\geq r+4$ forces $r=2$. We characterize in Theorem~\ref{thm:paired-sums} the strictly positive transition matrices of arbitrary order admitting two eventual classes of varying sizes. In the six-state case we can dispense with strict positivity and determine precisely which irreducible chains attain the minimum (Corollary~\ref{cor:six-matrix}).
 	
 	The transition matrix of Theorem~\ref{thm:main} is exceptional even in admitting a grand coupling with more than one eventual class. For Lebesgue-almost every strictly positive transition matrix, every grand coupling has a single eventual class almost surely. In a \href{https://github.com/neophyte577/3.11-counterexample/blob/5d91cb189a5b7b161013e7e5f61546868b314de1/grimmett-3.11.pdf}{preliminary version of this paper} dated 26 September 2026, we used the equal stationary mass theorem to establish the corresponding assertion for the random matrix law of Grimmett and Holmes \cite{GH}, thereby answering their Open Problem~3.8 affirmatively (Corollary~\ref{cor:problem38} below). Shmalo \cite[Theorems~1.1 and~1.2]{Shmalo} subsequently gave a different proof by showing that the exceptional matrices lie in a finite union of proper affine hyperplanes. In Theorem~\ref{thm:generic}, we combine this affine condition with the equal stationary mass theorem to extend the hyperplane conclusion to arbitrary strongly connected supports. For every transition matrix $P$ outside the resulting hyperplanes, the eventual partition under any grand coupling of $P$ almost surely coincides with the partition into cyclic classes.
 	
@@ -208,7 +207,7 @@
 	
 	\newpage
 	
-	\subsection{The pathwise argument}
+	\subsection{The eventual coalescence classes}
 	
 	
 	\begin{lemma}\label{lem:edge}
@@ -487,7 +486,7 @@
 	\section{Equal stationary masses and minimum number of states}\label{sec:mass}
 	As we have seen in \eqref{eq:liftmass}, state splitting may alter the cardinality of a class while leaving its stationary mass invariant. The equality of masses in Proposition~\ref{prop:graph} reflects a classical fact about finite random mappings, which we shall presently use to prove the minimality assertion of Theorem~\ref{thm:main}.
 	
-	Equal-weight partitions occur in Friedman's road coloring analysis \cite[Theorem 2.1]{Friedman}. The equal-mass formula for the fibers of a map of minimum rank appears in Steinberg \cite[Theorem~10.4]{Steinberg}, Yano \cite[Theorem~5]{Yano}, and Budzban and Feinsilver \cite[Theorem~4.8]{BF}. For irreducible positive recurrent chains on countable state spaces, Chemnitz, Engel, and Olicón-Méndez \cite[Proposition~3.14]{CEM} prove that the eventual coalescence classes, which they call synchronizing classes, have equal stationary mass. We produce here a self-contained finite-state proof which passes from the fibers of minimum rank maps to the eventual classes and applies also when $P$ is periodic.
+	The equal mass formula for the fibers of a map of minimum rank, an early form of which was established by Friedman \cite[Theorem~2.1 and ensuing discussion]{Friedman} in connection with the road coloring problem, appears in Steinberg \cite[Theorem~10.4]{Steinberg}, Yano \cite[Theorem~5]{Yano}, and Budzban and Feinsilver \cite[Theorem~4.8]{BF}. For irreducible positive recurrent chains on countable state spaces, Chemnitz, Engel, and Olicón-Méndez \cite[Proposition~3.14]{CEM} prove that the eventual coalescence classes, which they call synchronizing classes, have equal stationary mass. We produce here a self-contained finite-state proof which passes from the fibers of minimum rank maps to the eventual classes.
 	
 	Let $\cA=\supp(\mu)$ and let $\cT$ be the finite semigroup of nonempty compositions of maps from $\cA$. For $x,y\in S$ and $t\geq1$, we have $(P^t)_{xy}>0$ if and only if some word of length $t$ in $\cA$ sends $x$ to $y$. Indeed, $(P^t)_{xy}=\PP\{H_t(x)=y\}$, and by independence every word of length $t$ in $\cA$ occurs with positive probability. For $g\in\cT$, define its rank to be $|g(S)|$, and define
 	\begin{equation}\label{eq:minrank}
@@ -638,7 +637,7 @@
 	
 	Corollary~\ref{prop:minimal} determines which numbers of states and classes permit a nonconstant profile. Suppose now that the transition matrix $P$ is given. We ask whether a grand coupling of $P$ can have exactly two eventual classes whose unordered pair of sizes is nonconstant. For $D\subseteq S$, write $P(x,D)=\sum_{y\in D}P_{xy}$.
 	
-	Let $H$ be the \emph{kernel graph} of the semigroup $\cT$ generated by the support of a coupling. Its vertex set is $S$, and distinct $x,y$ are adjacent if $g(x)\ne g(y)$ for every $g\in\cT$. Every $f\in\cT$ sends edges to edges, since a map identifying $f(x)$ and $f(y)$ would upon composition with $f$ identify $x$ and $y$ as well \cite[Lemma~2.1]{Schaefer}.
+	Following Schaefer \cite[Section~2]{Schaefer}, let $H$ be the \emph{kernel graph} of the semigroup $\cT$ generated by the support of a coupling. Its vertex set is $S$, and distinct $x,y$ are adjacent if $g(x)\ne g(y)$ for every $g\in\cT$. Every $f\in\cT$ sends edges to edges, since a map identifying $f(x)$ and $f(y)$ would upon composition with $f$ identify $x$ and $y$ as well.
 	
 	\begin{lemma}\label{lem:ranktwo-graph}
 		If $P$ is irreducible and $\cT$ has minimum rank two, then every connected component of $H$ is a complete bipartite graph with two nonempty sides.
@@ -699,7 +698,7 @@
 		When $P=\1\pi$, irreducibility gives $\pi_y>0$ for every $y$, so $P$ is aperiodic and the two identities both reduce to $\pi_{c_j}=\sum_{y\in L_j}\pi_y$ for each $j$.
 	\end{proof}
 	
-	For a given irreducible, aperiodic six-state transition matrix $P$, it suffices to check the identities in Corollary~\ref{cor:six-matrix} for at most $90$ configurations. There are $\tfrac12\binom{6}{3}=10$ ways to partition the six states into two triples, and for each partition there are $3^2=9$ ways to choose one distinguished state in each triple.
+	Corollary 5.3 thus furnishes a direct test for whether a given irreducible, aperiodic six-state transition matrix admits a grand coupling with a nonconstant cardinality profile, for which one need only consider the \(\tfrac12\binom{6}{3}3^2=90\) possible kernel graphs corresponding to the ten partitions into two triples and the nine choices of their respective centers.
 	
 	Given a family $\mathcal G$ of maps on $S$, Grimmett and Holmes \cite[Questions~7.1 and~7.4]{GH} ask which irreducible transition matrices admit a consistent law supported on $\mathcal G$, and what probability their random matrix law $\mathbb Q$ assigns to the set $\mathcal P(\mathcal G)$ of all such matrices. Under $\mathbb Q$, the transition matrix $P$ is obtained by drawing the entries of an array independently and uniformly from $(0,1)$ and then dividing each entry by the sum of its row.
 	
@@ -763,9 +762,9 @@
 		
 		Fix $x\in C$ and let $D$ be its cyclic class. The cyclic classes have equal stationary mass, whereas Theorem~\ref{thm:mass} gives
 		\[
-		\pi_P(C)=\frac1r<\frac1d=\pi_P(D).
+		\pi_P(C)=\frac1r<\frac1d=\pi_P(D),
 		\]
-		Hence $D\setminus C$ is nonempty. Since the restriction of $P^d$ to $D$ is irreducible and aperiodic, $P^t(x,y)>0$ for every $y\in D$ and all sufficiently large multiples $t$ of $d$. In particular, $0<P^t(x,C)<1$, a contradiction.
+		hence $D\setminus C$ is nonempty. Since the restriction of $P^d$ to $D$ is irreducible and aperiodic, $P^t(x,y)>0$ for every $y\in D$ and all sufficiently large multiples $t$ of $d$. In particular, $0<P^t(x,C)<1$, a contradiction.
 		
 		Choose $x,C$ as in the claim.\ By irreducibility, some rank-$r$ image $R$ contains $x$, since a supported word can send a point of any rank-$r$ image to $x$. Transferring a sufficiently small amount of probability in row $x$ between an allowed successor in $C$ and one outside $C$ changes the sum in \eqref{eq:affineconstraint}. Thus this equality defines a proper affine hyperplane in the free coordinates.
 		
@@ -867,11 +866,7 @@
 	
 	For the matrix $P$ in \eqref{eq:mainP} and the two partitions in Figure~\ref{fig:colors}, the four intersections all have mass $1/4$, so that the two permutations are equally likely. One selects the intersections $\{1,3\}$ and $\{2\}$, and the other $\{4,6\}$ and $\{5\}$. Thus $R$ is an edge of $G$.
 	
-	In fact, the uniform distribution on the edges of $G$ used in Section~\ref{sec:six} is forced by the prescribed inclusion probabilities. Each edge $e$ contains a leaf $y$ belonging to no other edge, whence
-	\[
-	\PP\{R=e\}=\PP\{y\in R\}=2\pi_y=\frac14.
-	\]
-	The uniform bijection gives either orientation of $R$ with equal probability, so that for each $0<\theta<1$ we recover the coupling of Remark~\ref{rem:theta}.
+	In fact, the uniform distribution on the edges of $G$ used in Section~\ref{sec:six} is forced by the prescribed inclusion probabilities. Each edge $e$ contains a leaf $y$ belonging to no other edge, whence $\PP\{R=e\}=\PP\{y\in R\}=2\pi_y=1/4$. The uniform bijection gives either orientation of $R$ with equal probability, so that for each $0<\theta<1$ we recover the coupling of Remark~\ref{rem:theta}.
 	
 	\vspace{3mm}
 	
@@ -897,7 +892,7 @@
 		\end{equation}
 		To this end, fix a rank-$r$ image $R_0$ and put $R_t=H_t(R_0)$, where the maps $F_1,F_2,\ldots$ have common law $\mu$. By Lemma~\ref{lem:transversal}, $H_t$ is injective on $R_0$, so that $R_t$ is again a rank-$r$ image and
 		\[ \PP\{y\in R_t\} =\sum_{x\in R_0}\PP\{H_t(x)=y\} =\sum_{x\in R_0}(P^t)_{xy} =r(\nu_{R_0}P^t)_y, \]
-		where $\nu_{R_0}$ is the uniform probability measure on $R_0$. As in the proof of Theorem~\ref{thm:mass}, taking Ces\`aro averages of the right-hand side gives the limit $r\pi_y$. Since the set of rank-$r$ images is finite, the Ces\`aro averages of the distributions of $R_t$ have a convergent subsequence. Taking $R$ to have the limiting distribution proves \eqref{eq:image-inclusion}.
+		where $\nu_{R_0}$ is the uniform probability measure on $R_0$. As in the proof of Theorem~\ref{thm:mass}, taking Ces\`aro averages of the right-hand side gives the limit $r\pi_y$. Since the set of rank-$r$ images is finite, the Ces\`aro averages of the distributions of $R_t$ have a convergent subsequence. Taking $R$ to have the limiting distribution proves \eqref{eq:image-inclusion}.\footnote{The same inclusion probabilities arise for the random attractor of Chemnitz et al. \cite[Proposition~3.8]{CEM}.}
 		
 		Independently of $R$, choose a partition $\cC$ with the distribution of $\cC_\infty$ under $\mu$. Assign the $r$ blocks of $\cC$ to the $r$ elements of $R$ by a uniform random bijection, and send each state to the element assigned to its respective block. For the resulting random map $\widetilde F$ we have
 		\[ \PP\{\widetilde F(x)=y\} =\frac1r\PP\{y\in R\}=\pi_y, \qquad x,y\in S, \]
